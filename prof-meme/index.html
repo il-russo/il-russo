@@ -2,52 +2,50 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Il Prof dei Maglioni</title>
-<meta name="description" content="La fan page non ufficiale del prof di matematica: voti, maglioni di Natale e la frase che tutti conosciamo.">
-<meta name="theme-color" content="#2a332f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a332f'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' fill='%23ff7a85' font-family='cursive'%3E2%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Il calendario dell’Avvento del prof di matematica: un maglione, una foto e una frase al giorno.">
+<meta name="theme-color" content="#1d2147">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2147'/%3E%3Ctext x='16' y='23' font-size='19' font-weight='800' text-anchor='middle' fill='%23f25a5f' font-family='sans-serif'%3E2%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · v2.0.0 · theme: custom · idea: "la lavagna dell'aula e i maglioni lavorati a maglia del prof: ogni superficie è gesso, quadretti o punto maglia" · vibe: "scherzo di classe, gesso, lana, penna rossa" · paper: dark board + notebook grid · accent: red pen oklch hue 25 · faces: Gochi Hand (gesso/penna) + Figtree (testo) · hero: lavagna a tutta larghezza, titolo a gesso a sinistra, maglione del giorno lavorato a maglia a destra · posture: dark/handwritten/warm · axes: dark/handwritten/chromatic-red · job: aggiungere una frase · nav: none, single page · footer: one line on the board · signature: maglione lavorato a maglia generato in punto maglia, che cambia tra i quattro avvistati */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, poche immagini reali; le foto le aggiungono gli utenti nelle frasi, il resto lo porta il punto maglia */
-/* waive 23: il rosso è la penna del registro, usato su voti e azioni; posture dichiarata */
+/* Hallmark · v2.0.0 · theme: custom · idea: "il calendario dell’Avvento del prof: ogni porta è un maglione lavorato a maglia e dietro c’è una foto, una frase o un voto" · vibe: "Avvento, lana blu, penna rossa, scherzo di classe" · paper: navy wool + cream · accent: red pen oklch hue 25 · faces: Grandstander (titoli) + Figtree (testo) · hero: titolo a sinistra, pila di foto da lanciare col dito a destra · posture: dark/rounded-heavy/warm · axes: dark/grotesk-heavy/chromatic-red · job: aprire la porta di oggi e aggiungere una frase · nav: none, single page · footer: one line · signature: la pila di foto da sfogliare con fisica a molla */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, il titolo è lungo a 1280; tenuto su due righe con misura stretta */
+/* waive 23: il rosso è la penna del registro e il colore dei maglioni; posture dichiarata */
 
 :root{
-  --c-board: oklch(0.29 0.014 165);
-  --c-board-hi: oklch(0.34 0.016 165);
-  --c-board-lo: oklch(0.24 0.012 165);
-  --c-chalk: oklch(0.96 0.012 95);
-  --c-chalk-dim: oklch(0.82 0.014 95);
-  --c-chalk-ghost: oklch(0.96 0.012 95 / 0.13);
-  --c-wood: oklch(0.74 0.11 68);
-  --c-wood-dk: oklch(0.6 0.1 60);
-  --c-red: oklch(0.56 0.2 25);
-  --c-red-dk: oklch(0.44 0.17 25);
-  --c-red-chalk: oklch(0.8 0.12 18);
-  --c-navy: oklch(0.27 0.07 275);
-  --c-green: oklch(0.45 0.11 155);
-  --c-green-dk: oklch(0.32 0.08 155);
+  --c-night: oklch(0.25 0.07 275);
+  --c-night-hi: oklch(0.31 0.08 275);
+  --c-night-lo: oklch(0.2 0.06 275);
+  --c-wool: oklch(0.94 0.025 90);
+  --c-wool-dim: oklch(0.8 0.03 270);
+  --c-wool-ghost: oklch(0.94 0.025 90 / 0.14);
+  --c-wool-ghost2: oklch(0.94 0.025 90 / 0.24);
+  --c-red: oklch(0.55 0.19 25);
+  --c-red-dk: oklch(0.47 0.17 25);
+  --c-red-deep: oklch(0.36 0.13 22);
+  --c-green: oklch(0.47 0.11 155);
+  --c-green-dk: oklch(0.33 0.08 155);
   --c-black: oklch(0.2 0.01 30);
-  --c-cream: oklch(0.92 0.03 90);
-  --c-paper: oklch(0.985 0.005 240);
+  --c-gold: oklch(0.83 0.14 85);
+  --c-cream: oklch(0.96 0.02 90);
+  --c-paper: oklch(0.985 0.006 240);
   --c-grid: oklch(0.87 0.035 240);
-  --c-ink: oklch(0.24 0.03 260);
-  --c-ink-soft: oklch(0.42 0.03 260);
+  --c-ink: oklch(0.23 0.04 270);
+  --c-ink-soft: oklch(0.42 0.035 270);
   --c-white: oklch(0.995 0.005 95);
-  --c-shadow-deep: oklch(0.1 0.01 165 / 0.6);
-  --c-shadow: oklch(0.15 0.02 260 / 0.22);
+  --c-shadow: oklch(0.12 0.04 275 / 0.35);
+  --c-shadow-deep: oklch(0.08 0.03 275 / 0.6);
   --c-outline-dark: oklch(0 0 0 / 0.1);
   --c-outline-light: oklch(1 0 0 / 0.1);
-  --c-tape: oklch(0.93 0.05 95 / 0.75);
-  --c-focus: oklch(0.82 0.16 85);
+  --c-scrim: oklch(0.15 0.05 275 / 0.72);
 
-  --f-hand: "Gochi Hand", "Segoe Print", cursive;
+  --f-display: "Grandstander", "Arial Rounded MT Bold", sans-serif;
   --f-text: "Figtree", "Segoe UI", sans-serif;
 
-  --r-sm: 10px; --r-md: 16px; --r-lg: 22px;
+  --r-sm: 12px; --r-md: 16px; --r-lg: 24px;
   --w-max: 1160px;
   --gap: clamp(16px, 2.4vw, 28px);
   --ease: cubic-bezier(0.2, 0, 0, 1);
@@ -55,283 +53,271 @@
 
 *{box-sizing:border-box}
 html,body{margin:0; overflow-x:clip}
-html{scroll-behavior:smooth}
 body{
-  font-family:var(--f-text); font-size:17px; line-height:1.6; color:var(--c-ink); background:var(--c-paper);
+  font-family:var(--f-text); font-size:17px; line-height:1.6; background:var(--c-night); color:var(--c-wool);
   -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
 }
 button,input,textarea{font:inherit; color:inherit}
 button{cursor:pointer}
+button:disabled{cursor:not-allowed; opacity:.5}
 img{max-width:100%; display:block}
-h1,h2,h3{text-wrap:balance; overflow-wrap:break-word; min-width:0; margin:0}
-p{text-wrap:pretty}
-:focus-visible{outline:3px solid var(--c-focus); outline-offset:3px; transition:none}
+h1,h2,h3{font-family:var(--f-display); font-weight:800; text-wrap:balance; overflow-wrap:break-word; min-width:0; margin:0}
+p{text-wrap:pretty; margin:0}
+:focus-visible{outline:3px solid var(--c-gold); outline-offset:3px; transition:none}
 .wrap{max-width:var(--w-max); margin:0 auto; padding:0 clamp(16px, 4vw, 40px)}
-.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 svg.i{width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 
-/* ---------- Knit band ---------- */
-.knit{height:72px; background-color:var(--c-navy); background-repeat:repeat-x; background-size:auto 100%}
-
-/* ---------- Hero: the board ---------- */
-.hero{
-  background:
-    radial-gradient(ellipse 60% 70% at 28% 30%, var(--c-board-hi), transparent 70%),
-    radial-gradient(ellipse 50% 60% at 85% 85%, var(--c-board-lo), transparent 70%),
-    var(--c-board);
-  color:var(--c-chalk); position:relative; overflow:clip;
-  border-block:14px solid var(--c-wood);
-  box-shadow:inset 0 0 0 2px var(--c-wood-dk);
-}
-.hero::after{ /* chalk dust */
-  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5; mix-blend-mode:screen;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-.hero .wrap{
-  display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:var(--gap); align-items:center;
-  min-height:min(640px, calc(100dvh - 72px - 28px)); padding-block:48px;
-}
-.ghost-eq{position:absolute; font-family:var(--f-hand); color:var(--c-chalk-ghost); font-size:26px; white-space:nowrap; pointer-events:none; user-select:none; line-height:1.3}
-.hero h1{
-  font-family:var(--f-hand); font-weight:400; font-size:clamp(58px, 9.5vw, 128px); line-height:.9; letter-spacing:-.01em;
-}
-.hero h1 .l{display:block}
-.hero .lede{font-size:clamp(18px, 2vw, 21px); color:var(--c-chalk-dim); max-width:30ch; margin:24px 0 32px}
-.who{
-  background:none; border:0; padding:0 2px; color:var(--c-chalk); font-weight:600;
-  text-decoration:underline dashed var(--c-chalk-dim); text-underline-offset:5px; min-height:44px;
-}
-.who:hover{color:var(--c-white)}
-.actions{display:flex; flex-wrap:wrap; gap:12px}
-
+/* ---------- Buttons ---------- */
 .btn{
-  display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 24px; border-radius:var(--r-sm);
-  font-weight:800; text-decoration:none; border:0;
-  background:var(--c-red); color:var(--c-white);
-  box-shadow:0 4px 0 var(--c-red-dk), 0 10px 22px -12px var(--c-shadow);
-  transition-property:transform, box-shadow, background-color; transition-duration:.16s; transition-timing-function:var(--ease);
+  display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 24px; border-radius:999px; border:0;
+  font-weight:800; text-decoration:none; background:var(--c-red); color:var(--c-white);
+  box-shadow:0 8px 20px -10px var(--c-shadow-deep);
+  transition-property:transform, background-color; transition-duration:.1s; transition-timing-function:ease-out;
 }
 .btn:hover{background:var(--c-red-dk)}
-.btn:disabled,.icon-btn:disabled{opacity:.55; cursor:not-allowed; transform:none}
-.btn:active{transform:translateY(3px) scale(.96); box-shadow:0 1px 0 var(--c-red-dk)}
-.btn.chalky{background:transparent; color:var(--c-chalk); box-shadow:inset 0 0 0 2px var(--c-chalk-dim)}
-.btn.chalky:hover{background:var(--c-chalk-ghost)}
-.btn.chalky:active{box-shadow:inset 0 0 0 2px var(--c-chalk-dim)}
-.btn.paper{background:var(--c-white); color:var(--c-ink); box-shadow:0 0 0 1.5px var(--c-grid), 0 4px 0 var(--c-grid)}
-.btn.paper:hover{background:var(--c-paper)}
-.btn.paper:active{box-shadow:0 0 0 1.5px var(--c-grid), 0 1px 0 var(--c-grid)}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--c-wool-ghost); color:var(--c-wool); box-shadow:inset 0 0 0 1.5px var(--c-wool-ghost)}
+.btn.ghost:hover{background:var(--c-wool-ghost2)}
+.btn.ink{background:var(--c-ink); color:var(--c-white)}
+.btn.ink:hover{background:var(--c-night)}
+.round{
+  display:inline-grid; place-items:center; width:44px; height:44px; border-radius:999px; border:0;
+  background:var(--c-wool-ghost); color:inherit;
+  transition-property:transform, background-color, color; transition-duration:.1s; transition-timing-function:ease-out;
+}
+.round:hover{background:var(--c-wool-ghost2)}
+.round:active{transform:scale(.96)}
+.round.red{background:var(--c-red); color:var(--c-white)}
+.round.red:hover{background:var(--c-red-dk)}
 
-/* Sweater of the day: the knit shown in a sweater silhouette */
-.sotd{display:grid; justify-items:center; gap:16px; position:relative}
-.sotd .frame{position:relative; width:min(100%, 440px); aspect-ratio:1/1}
-.sotd .shape{
-  position:absolute; inset:0;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M62 18 L84 10 Q100 34 116 10 L138 18 L188 58 L168 98 L148 84 L150 190 Q100 198 50 190 L52 84 L32 98 L12 58 Z'/%3E%3C/svg%3E") center/contain no-repeat;
-          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M62 18 L84 10 Q100 34 116 10 L138 18 L188 58 L168 98 L148 84 L150 190 Q100 198 50 190 L52 84 L32 98 L12 58 Z'/%3E%3C/svg%3E") center/contain no-repeat;
-  background-color:var(--c-navy); background-size:auto 33.4%; background-position:center top;
-  opacity:0; transition:opacity .6s var(--ease);
-  filter:drop-shadow(0 18px 24px var(--c-shadow));
+/* ---------- Knit band ---------- */
+.knit{height:64px; background-color:var(--c-night); background-repeat:repeat-x; background-size:auto 100%}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:radial-gradient(ellipse 70% 60% at 75% 40%, var(--c-night-hi), transparent 70%), var(--c-night);
+  position:relative; overflow:clip;
 }
-.sotd .shape.on{opacity:1}
-.sotd .shape.nojs{opacity:1}
-.sotd .cap{font-family:var(--f-hand); font-size:26px; color:var(--c-chalk); text-align:center; min-height:1.4em}
-.bubble{
-  position:absolute; top:4%; right:-2%; transform:rotate(6deg);
-  font-family:var(--f-hand); font-size:clamp(22px, 2.6vw, 30px); color:var(--c-board);
-  background:var(--c-chalk); padding:8px 20px 12px; border-radius:var(--r-lg);
-  box-shadow:0 10px 24px -10px var(--c-shadow);
+.hero .wrap{
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--gap); align-items:center;
+  min-height:min(680px, calc(100dvh - 64px)); padding-block:40px 56px;
 }
-.bubble::after{content:""; position:absolute; left:22px; bottom:-12px; border:12px solid transparent; border-top-color:var(--c-chalk); border-bottom:0}
+.hero h1{font-size:clamp(52px, 7.6vw, 104px); line-height:.92; letter-spacing:-.02em; max-width:8ch}
+.hero .lede{font-size:clamp(18px, 1.8vw, 21px); color:var(--c-wool-dim); max-width:28ch; margin:24px 0 32px}
+.who{
+  background:none; border:0; padding:0 2px; color:var(--c-wool); font-weight:800; min-height:44px;
+  text-decoration:underline wavy var(--c-red); text-underline-offset:6px; text-decoration-thickness:2px;
+}
+.actions{display:flex; flex-wrap:wrap; gap:12px}
+
+/* Flick stack */
+.stack-zone{display:grid; justify-items:center; gap:20px}
+.stack{position:relative; width:min(84vw, 360px); aspect-ratio:3/4; touch-action:none; user-select:none; -webkit-user-select:none; border-radius:var(--r-md)}
+.card{
+  position:absolute; inset:0; margin:0; background:var(--c-white); border-radius:var(--r-md); padding:12px 12px 56px;
+  box-shadow:0 1px 0 var(--c-outline-dark), 0 24px 40px -18px var(--c-shadow-deep);
+  will-change:transform; cursor:grab;
+}
+.card:active{cursor:grabbing}
+.card img{width:100%; height:100%; object-fit:cover; border-radius:4px; outline:1px solid var(--c-outline-dark); outline-offset:-1px; pointer-events:none; -webkit-user-drag:none}
+.card .cap{position:absolute; left:16px; right:16px; bottom:16px; font-family:var(--f-display); font-weight:800; font-size:20px; color:var(--c-ink); line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.stack-ctrl{display:flex; align-items:center; gap:12px; color:var(--c-wool-dim); font-size:15px}
+.stack-ctrl b{color:var(--c-wool); font-variant-numeric:tabular-nums}
 
 /* ---------- Sections ---------- */
-section.block{padding-block:clamp(72px, 10vw, 120px)}
-.head{display:grid; gap:12px; margin-bottom:clamp(28px, 4vw, 44px); max-width:46ch}
-.head h2{font-family:var(--f-hand); font-weight:400; font-size:clamp(42px, 6vw, 72px); line-height:.95}
-.head p{margin:0; color:var(--c-ink-soft)}
+section.block{padding-block:clamp(72px, 10vw, 128px)}
+.head{display:grid; gap:12px; margin-bottom:clamp(32px, 4vw, 48px); max-width:44ch}
+.head h2{font-size:clamp(40px, 5.6vw, 72px); line-height:.95; letter-spacing:-.02em}
+.head p{color:var(--c-wool-dim)}
 
-/* Registro: notebook grid paper + red pen */
-.registro{
-  background-color:var(--c-paper);
-  background-image:
-    linear-gradient(var(--c-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--c-grid) 1px, transparent 1px);
-  background-size:22px 22px; background-position:-1px -1px;
+/* Advent */
+.avvento{background:var(--c-red-deep)}
+.avvento .head p{color:var(--c-wool)}
+.doors{display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:clamp(8px, 1.4vw, 16px); perspective:1400px}
+.door{
+  position:relative; aspect-ratio:1/1; border:0; padding:0; border-radius:var(--r-sm); background:var(--c-night-lo);
+  box-shadow:inset 0 2px 8px var(--c-shadow-deep);
 }
+.door .inside{
+  position:absolute; inset:0; border-radius:var(--r-sm); overflow:hidden; display:grid; place-items:center; text-align:center;
+  padding:8px; color:var(--c-wool); font-weight:800; font-size:clamp(12px, 1.2vw, 15px); line-height:1.15; background:var(--c-night);
+}
+.door .inside.quote{background:var(--c-red)}
+.door .inside img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.door .leaf{
+  position:absolute; inset:0; border-radius:var(--r-sm); transform-origin:0 50%; background-color:var(--c-night);
+  background-size:auto 50%; display:grid; place-items:center; backface-visibility:hidden;
+  box-shadow:0 0 0 1px var(--c-outline-light) inset, 0 10px 20px -12px var(--c-shadow-deep);
+  transition:transform .55s cubic-bezier(.34, 1.3, .64, 1);
+}
+.door .num{
+  font-family:var(--f-display); font-weight:800; font-size:clamp(20px, 2.8vw, 36px); color:var(--c-white); line-height:1;
+  background:var(--c-night); border-radius:999px; min-width:1.8em; padding:4px 8px; font-variant-numeric:tabular-nums;
+  box-shadow:0 6px 14px -6px var(--c-shadow-deep);
+}
+.door.open .leaf{transform:rotateY(-108deg)}
+.door.today .num{background:var(--c-red)}
+.door.today .leaf{box-shadow:0 0 0 3px var(--c-gold) inset}
+.door.locked .num{color:var(--c-wool-dim)}
+.door.wiggle{animation:wiggle .4s ease-out}
+@keyframes wiggle{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.door:not(.open):not(.locked):hover .leaf{transform:rotateY(-14deg)}
+
+/* Door sheet */
+.sheet{
+  position:fixed; inset:0; z-index:40; display:grid; place-items:center; padding:20px; background:var(--c-scrim);
+  opacity:0; visibility:hidden; transition:opacity .2s ease-out, visibility 0s linear .2s;
+}
+.sheet.show{opacity:1; visibility:visible; transition:opacity .2s ease-out}
+.sheet .panel{
+  width:min(100%, 420px); max-height:calc(100dvh - 40px); overflow:auto; background:var(--c-cream); color:var(--c-ink); border-radius:var(--r-lg); padding:16px; position:relative;
+  box-shadow:0 30px 60px -20px var(--c-shadow-deep); transform:scale(.92); opacity:.6;
+  transition-property:transform, opacity; transition-duration:.36s; transition-timing-function:cubic-bezier(.34, 1.2, .64, 1);
+}
+.sheet.show .panel{transform:none; opacity:1}
+.sheet .panel img{width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:var(--r-sm); outline:1px solid var(--c-outline-dark); outline-offset:-1px}
+.sheet .big{font-family:var(--f-display); font-weight:800; font-size:clamp(34px, 8vw, 52px); line-height:1; padding:24px 8px 8px; text-wrap:balance}
+.sheet .day{font-weight:800; color:var(--c-red-dk); padding:8px 8px 12px}
+.sheet .txt{padding:12px 8px 4px; color:var(--c-ink-soft)}
+.sheet .x{position:absolute; top:12px; right:12px; z-index:1; background:var(--c-white); color:var(--c-ink); box-shadow:0 4px 12px -4px var(--c-shadow)}
+
+/* Registro */
+.registro{
+  background-color:var(--c-paper); color:var(--c-ink);
+  background-image:linear-gradient(var(--c-grid) 1px, transparent 1px), linear-gradient(90deg, var(--c-grid) 1px, transparent 1px);
+  background-size:24px 24px; background-position:-1px -1px;
+}
+.registro .head p{color:var(--c-ink-soft)}
 .marks{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:var(--gap)}
 .mark{
-  background:var(--c-white); border-radius:var(--r-md); padding:20px; display:flex; flex-direction:column; gap:8px;
-  box-shadow:0 0 0 1px var(--c-outline-dark), 0 12px 28px -18px var(--c-shadow); position:relative;
+  background:var(--c-white); border-radius:var(--r-lg); padding:20px; display:flex; flex-direction:column; gap:8px; position:relative; min-height:220px;
+  box-shadow:0 0 0 1px var(--c-outline-dark), 0 16px 30px -20px var(--c-shadow);
 }
-.mark .what{font-weight:600; color:var(--c-ink-soft); font-size:15px; padding-right:40px}
-.mark .val{position:relative; align-self:flex-start; padding:4px 24px 0 16px; margin:4px 0 2px}
-.mark .val span{font-family:var(--f-hand); font-size:clamp(64px, 7vw, 92px); line-height:1; color:var(--c-red); font-variant-numeric:tabular-nums; display:inline-block; min-width:1ch}
-.mark .val svg{position:absolute; inset:-10px -6px -6px -10px; width:calc(100% + 16px); height:calc(100% + 16px); overflow:visible; pointer-events:none}
-.mark .val path{fill:none; stroke:var(--c-red); stroke-width:3; stroke-linecap:round; stroke-dasharray:420; stroke-dashoffset:0; opacity:.85}
-.mark.draw .val path{animation:draw .7s var(--ease) both}
-@keyframes draw{from{stroke-dashoffset:420}}
+.mark .what{font-weight:600; color:var(--c-ink-soft); padding-right:48px}
+.mark .val{font-family:var(--f-display); font-weight:800; font-size:clamp(64px, 7vw, 96px); line-height:1; color:var(--c-red-dk); font-variant-numeric:tabular-nums; letter-spacing:-.03em}
 .mark .note{color:var(--c-ink-soft); font-size:15px; margin-top:auto}
-.mark .ctrl{display:flex; gap:8px; margin-top:8px}
-.icon-btn{
-  display:inline-grid; place-items:center; min-width:44px; height:44px; padding:0 12px; border-radius:12px; border:0;
-  background:var(--c-paper); color:var(--c-ink); box-shadow:inset 0 0 0 1.5px var(--c-grid); font-weight:800;
-  transition-property:transform, background-color, color; transition-duration:.15s; transition-timing-function:var(--ease);
-}
-.icon-btn:hover{background:var(--c-cream)}
-.icon-btn:active{transform:scale(.96)}
-.icon-btn.plus{background:var(--c-red); color:var(--c-white); box-shadow:none}
-.icon-btn.plus:hover{background:var(--c-red-dk)}
-.mark .edit{position:absolute; top:10px; right:10px; background:none; box-shadow:none; color:var(--c-ink-soft)}
+.mark .ctrl{display:flex; gap:8px; margin-top:auto}
+.mark .round{background:var(--c-paper); color:var(--c-ink); box-shadow:inset 0 0 0 1.5px var(--c-grid)}
+.mark .round:hover{background:var(--c-cream)}
+.mark .round.red{background:var(--c-red); color:var(--c-white); box-shadow:none}
+.mark .round.red:hover{background:var(--c-red-dk)}
+.mark .edit{position:absolute; top:12px; right:12px; background:none; box-shadow:none; color:var(--c-ink-soft)}
 .mark .edit:hover{background:var(--c-paper); color:var(--c-ink)}
-.mark.wide{grid-column:span 2}
-
-/* Maglionometro */
-.maglioni{background:var(--c-cream)}
-.rack{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:var(--gap); position:relative; padding-top:28px}
-.rack::before{content:""; position:absolute; left:-12px; right:-12px; top:0; height:8px; border-radius:8px; background:var(--c-wood-dk); box-shadow:0 3px 0 var(--c-wood)}
-.sw{display:flex; flex-direction:column; gap:12px; transform-origin:50% -28px; transition:transform .5s var(--ease)}
-.sw:hover{transform:rotate(-1.6deg)}
-.sw .knitbox{
-  aspect-ratio:4/5; border-radius:var(--r-md) var(--r-md) var(--r-lg) var(--r-lg); background-color:var(--c-navy); background-size:auto 33.4%;
-  box-shadow:0 0 0 1px var(--c-outline-dark), 0 20px 30px -20px var(--c-shadow); position:relative;
-}
-.sw .knitbox::before{ /* hanger hook */
-  content:""; position:absolute; left:50%; top:-26px; width:16px; height:28px; transform:translateX(-50%);
-  border:3px solid var(--c-ink-soft); border-bottom:0; border-radius:10px 10px 0 0;
-}
-.sw h3{font-size:20px; font-weight:800; line-height:1.2}
-.sw p{margin:0; color:var(--c-ink-soft); font-size:15px}
-.sw .seen{display:flex; align-items:center; justify-content:space-between; gap:12px}
-.sw .seen b{font-variant-numeric:tabular-nums}
+.bump{animation:bump .3s ease-out}
+@keyframes bump{40%{transform:scale(1.12)}}
 
 /* Frasi */
-.frasi{background:var(--c-board); color:var(--c-chalk); border-top:14px solid var(--c-wood)}
-.frasi .head p{color:var(--c-chalk-dim)}
+.frasi{background:var(--c-night)}
 .top-phrase{
-  font-family:var(--f-hand); font-size:clamp(56px, 11vw, 150px); line-height:.9; margin:0 0 clamp(36px, 5vw, 60px);
-  display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 28px;
+  font-family:var(--f-display); font-weight:800; font-size:clamp(52px, 10vw, 140px); line-height:.9; letter-spacing:-.03em;
+  margin:0 0 clamp(40px, 5vw, 64px); color:var(--c-white);
 }
 .top-phrase q{quotes:"“" "”"}
-.top-phrase small{font-family:var(--f-text); font-size:16px; color:var(--c-chalk-dim); padding-bottom:16px}
-.top-phrase small b{color:var(--c-chalk); font-variant-numeric:tabular-nums}
+.top-phrase q::before,.top-phrase q::after{color:var(--c-red)}
+.top-phrase small{display:block; font-family:var(--f-text); font-weight:400; font-size:16px; letter-spacing:0; color:var(--c-wool-dim); margin-top:16px}
+.top-phrase small b{color:var(--c-wool); font-variant-numeric:tabular-nums}
 
 .add{
-  display:grid; grid-template-columns:minmax(0,1fr) 168px; gap:16px; align-items:stretch;
-  background:var(--c-board-lo); border-radius:var(--r-lg); padding:16px; margin-bottom:clamp(36px,5vw,56px);
-  box-shadow:inset 0 0 0 2px var(--c-chalk-ghost);
+  display:grid; grid-template-columns:minmax(0,1fr) 168px; gap:16px; background:var(--c-night-lo); border-radius:var(--r-lg); padding:16px;
+  margin-bottom:clamp(40px,5vw,56px); box-shadow:inset 0 0 0 1.5px var(--c-wool-ghost);
 }
-.add label.field{display:grid; gap:8px; font-weight:600; color:var(--c-chalk-dim); font-size:15px}
+.add label.field{display:grid; gap:8px; font-weight:600; color:var(--c-wool-dim); font-size:15px}
 .add textarea{
-  min-height:96px; resize:vertical; border:0; border-radius:var(--r-sm); padding:12px 16px;
-  font-family:var(--f-hand); font-size:28px; line-height:1.2; background:var(--c-board); color:var(--c-chalk);
-  box-shadow:inset 0 0 0 1.5px var(--c-chalk-ghost);
+  min-height:104px; resize:vertical; border:0; border-radius:var(--r-sm); padding:12px 16px; background:var(--c-night);
+  font-family:var(--f-display); font-weight:600; font-size:24px; line-height:1.2; box-shadow:inset 0 0 0 1.5px var(--c-wool-ghost);
 }
-.add textarea::placeholder{color:var(--c-chalk-dim); opacity:.55}
+.add textarea::placeholder{color:var(--c-wool-dim); opacity:.6}
 .add .upload{
-  border-radius:var(--r-sm); display:grid; place-items:center; align-content:center; gap:8px; text-align:center;
-  color:var(--c-chalk-dim); font-size:14px; overflow:hidden; position:relative; min-height:140px;
-  box-shadow:inset 0 0 0 2px var(--c-chalk-ghost); background:var(--c-board);
-  transition:background-color .15s var(--ease);
+  position:relative; overflow:hidden; border-radius:var(--r-sm); background:var(--c-night); min-height:140px;
+  display:grid; place-items:center; align-content:center; gap:8px; text-align:center; color:var(--c-wool-dim); font-size:14px;
+  box-shadow:inset 0 0 0 1.5px var(--c-wool-ghost); transition:background-color .15s ease-out;
 }
-.add .upload:hover{background:var(--c-board-hi)}
-.add .upload:focus-within{outline:3px solid var(--c-focus); outline-offset:3px}
+.add .upload:hover{background:var(--c-night-hi)}
+.add .upload:focus-within{outline:3px solid var(--c-gold); outline-offset:3px}
 .add .upload img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
 .add .upload input{position:absolute; inset:0; opacity:0; cursor:pointer}
 .add .row{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:12px; align-items:center}
-.add .hint{font-size:14px; color:var(--c-chalk-dim); margin:0}
-.add .hint{flex:1 1 260px}
+.add .hint{flex:1 1 260px; font-size:14px; color:var(--c-wool-dim)}
 
-.wall{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap:clamp(24px, 3vw, 36px)}
-.pol{
-  background:var(--c-white); color:var(--c-ink); border-radius:6px; padding:12px 12px 16px; position:relative;
-  box-shadow:0 18px 30px -18px var(--c-shadow-deep); transform:rotate(var(--tilt, -1deg));
-  transition:transform .35s var(--ease); display:flex; flex-direction:column;
+.list{display:grid; gap:12px}
+.row-phrase{
+  display:grid; grid-template-columns:auto 72px minmax(0,1fr) auto auto; align-items:center; gap:16px;
+  background:var(--c-night-hi); border-radius:var(--r-lg); padding:12px 12px 12px 20px;
 }
-.pol:hover{transform:rotate(0deg) translateY(-4px)}
-.pol::before{content:""; position:absolute; top:-12px; left:50%; width:84px; height:24px; transform:translateX(-50%) rotate(-3deg); background:var(--c-tape)}
-.pol .ph{aspect-ratio:1/1; border-radius:2px; background:var(--c-board-lo); overflow:hidden; display:grid; place-items:center}
-.pol .ph img{width:100%; height:100%; object-fit:cover; outline:1px solid var(--c-outline-dark); outline-offset:-1px}
-.pol .ph .empty{font-family:var(--f-hand); font-size:96px; color:var(--c-chalk-ghost); line-height:1}
-.pol .rank{position:absolute; top:22px; left:22px; background:var(--c-red); color:var(--c-white); font-weight:800; font-size:14px; border-radius:999px; padding:2px 12px; font-variant-numeric:tabular-nums}
-.pol blockquote{margin:12px 4px 8px; font-family:var(--f-hand); font-size:28px; line-height:1.05; overflow-wrap:break-word}
-.pol .foot{display:flex; align-items:center; gap:8px; margin-top:auto}
-.pol .count{flex:1; font-size:14px; color:var(--c-ink-soft)}
-.pol .count b{font-size:18px; color:var(--c-ink); font-variant-numeric:tabular-nums}
-.pol .del{background:none; box-shadow:none; color:var(--c-ink-soft)}
-.pol .del:hover{color:var(--c-red); background:var(--c-paper)}
-.empty-wall{color:var(--c-chalk-dim)}
-
-.backup{display:flex; flex-wrap:wrap; gap:12px; margin-top:clamp(36px,5vw,56px)}
-.backup label{position:relative; overflow:hidden}
+.row-phrase .rk{font-family:var(--f-display); font-weight:800; font-size:24px; color:var(--c-wool-dim); min-width:2ch; font-variant-numeric:tabular-nums}
+.row-phrase .th{width:72px; height:72px; border-radius:var(--r-sm); overflow:hidden; background:var(--c-night-lo); display:grid; place-items:center; color:var(--c-wool-dim)}
+.row-phrase .th img{width:100%; height:100%; object-fit:cover; outline:1px solid var(--c-outline-light); outline-offset:-1px}
+.row-phrase .q{font-family:var(--f-display); font-weight:800; font-size:clamp(20px, 2.4vw, 26px); line-height:1.15; overflow-wrap:break-word}
+.row-phrase .ct{font-size:15px; color:var(--c-wool-dim); white-space:nowrap}
+.row-phrase .ct b{color:var(--c-wool); font-variant-numeric:tabular-nums}
+.row-phrase .btns{display:flex; gap:8px}
+.empty{color:var(--c-wool-dim)}
+.backup{display:flex; flex-wrap:wrap; gap:12px; margin-top:clamp(40px,5vw,56px)}
+.backup label{position:relative; overflow:hidden; cursor:pointer}
 .backup label input{position:absolute; inset:0; opacity:0; cursor:pointer}
-.backup label:focus-within{outline:3px solid var(--c-focus); outline-offset:3px}
+.backup label:focus-within{outline:3px solid var(--c-gold); outline-offset:3px}
 
-footer{background:var(--c-board-lo); color:var(--c-chalk-dim); padding:28px 0 36px; font-size:15px}
+footer{background:var(--c-night-lo); color:var(--c-wool-dim); padding:28px 0 40px; font-size:15px}
 footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px}
-footer .sig{font-family:var(--f-hand); font-size:22px; color:var(--c-chalk)}
+footer b{font-family:var(--f-display); color:var(--c-wool)}
 
 .toast{
-  position:fixed; left:50%; bottom:20px; z-index:50; transform:translate(-50%, 16px); opacity:0; pointer-events:none;
-  background:var(--c-ink); color:var(--c-white); padding:12px 20px; border-radius:12px; font-weight:600;
+  position:fixed; left:50%; bottom:max(20px, env(safe-area-inset-bottom)); z-index:60; transform:translate(-50%, 16px); opacity:0; pointer-events:none;
+  display:flex; align-items:center; gap:8px; white-space:nowrap;
+  background:var(--c-white); color:var(--c-ink); padding:8px 8px 8px 20px; min-height:48px; border-radius:999px; font-weight:800;
+  box-shadow:0 12px 30px -10px var(--c-shadow-deep);
   transition-property:transform, opacity; transition-duration:.22s; transition-timing-function:var(--ease);
 }
+.toast:not(:has(button)){padding-right:20px}
 .toast.show{transform:translate(-50%, 0); opacity:1}
-
-/* Entrance: one staged reveal on the hero only, content visible without JS */
-.js .hero .rise{opacity:0; transform:translateY(12px); animation:rise .6s var(--ease) forwards}
-.js .hero .rise:nth-child(2){animation-delay:.1s}
-.js .hero .rise:nth-child(3){animation-delay:.2s}
-.js .hero .sotd.rise{animation-delay:.25s}
-@keyframes rise{to{opacity:1; transform:none}}
+.toast.show:has(button){pointer-events:auto}
+.toast button{min-height:36px; padding:0 16px}
 
 @media (max-width: 900px){
-  .hero .wrap{grid-template-columns:minmax(0,1fr); min-height:0; padding-block:40px 48px}
-  .sotd .frame{width:min(78vw, 340px)}
-  .marks, .rack{grid-template-columns:repeat(2, minmax(0,1fr))}
-  .rack{row-gap:56px}
-  .ghost-eq.hide-sm{display:none}
+  .hero .wrap{grid-template-columns:minmax(0,1fr); min-height:0; padding-block:40px 56px; gap:40px}
+  .doors{grid-template-columns:repeat(4, minmax(0,1fr))}
+  .marks{grid-template-columns:repeat(2, minmax(0,1fr))}
 }
 @media (max-width: 560px){
   .marks{grid-template-columns:minmax(0,1fr)}
-  .mark.wide{grid-column:auto}
+  .mark{min-height:0}
   .add{grid-template-columns:minmax(0,1fr)}
-  .add .upload{min-height:120px}
-  .bubble{right:0}
+  .row-phrase{grid-template-columns:56px minmax(0,1fr) auto; grid-template-areas:"th q q" "th ct btns"; gap:8px 12px; padding:12px}
+  .row-phrase .rk{display:none}
+  .row-phrase .th{width:56px; height:56px; grid-area:th}
+  .row-phrase .q{grid-area:q}
+  .row-phrase .ct{grid-area:ct}
+  .row-phrase .btns{grid-area:btns}
 }
 @media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none !important; transition:none !important; scroll-behavior:auto !important}
-  .js .hero .rise{opacity:1; transform:none}
+  *,*::before,*::after{animation:none !important; transition-duration:.01s !important}
+}
+@media (prefers-reduced-transparency: reduce){
+  .sheet{background:var(--c-night-lo)}
 }
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
 
 <div class="knit" data-knit="band" aria-hidden="true"></div>
 
 <header class="hero">
-  <div class="ghost-eq" style="top:18px; left:4%">{ 3x − y + 7 = 0</div>
-  <div class="ghost-eq" style="top:54px; left:5%">{ 2x + 2y − 6 = 0</div>
-  <div class="ghost-eq hide-sm" style="top:22px; right:6%">A(2;7) &nbsp; B(5;3)</div>
-  <div class="ghost-eq hide-sm" style="bottom:22px; left:42%">−x − 2y + 11 = 0</div>
-  <div class="ghost-eq" style="bottom:18px; left:4%">x + y + 8 = 0</div>
-
   <div class="wrap">
     <div>
-      <h1 class="rise"><span class="l">Il Prof</span><span class="l">dei Maglioni</span></h1>
-      <p class="lede rise">Il prof <button type="button" class="who" id="profName" aria-label="Cambia il nome del prof">di matematica</button>: tanti 2, un maglione al giorno.</p>
-      <div class="actions rise">
-        <a class="btn" href="#frasi">
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Aggiungi una frase</a>
-        <a class="btn chalky" href="#registro">Vedi il registro</a>
+      <h1>Il Prof dei Maglioni</h1>
+      <p class="lede">Il prof <button type="button" class="who" id="profName" aria-label="Cambia il nome del prof">di matematica</button>: un maglione al giorno, tanti 2.</p>
+      <div class="actions">
+        <a class="btn" href="#avvento"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/></svg>Apri la porta di oggi</a>
+        <a class="btn ghost" href="#frasi">Le sue frasi</a>
       </div>
     </div>
 
-    <div class="sotd rise" aria-label="Maglione del giorno">
-      <div class="frame" id="sotdFrame">
-        <div class="shape nojs" data-knit="navy" role="img" aria-label="Maglione blu con le renne, lavorato a maglia"></div>
+    <div class="stack-zone">
+      <div class="stack" id="stack" role="group" aria-roledescription="pila di foto" aria-label="Foto del prof. Trascina o usa le frecce per sfogliare"></div>
+      <div class="stack-ctrl">
+        <span>Trascina e lancia: <b id="stackPos">1</b> di <b id="stackTot">6</b></span>
+        <button type="button" class="round" id="stackNext" aria-label="Foto successiva"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
-      <div class="cap" id="sotdCap" aria-live="polite">Blu con le renne</div>
-      <div class="bubble">Non la sento</div>
     </div>
   </div>
 </header>
@@ -339,89 +325,57 @@ footer .sig{font-family:var(--f-hand); font-size:22px; color:var(--c-chalk)}
 <div class="knit" data-knit="band" aria-hidden="true"></div>
 
 <main>
-  <!-- ====== REGISTRO ====== -->
+  <section class="block avvento" id="avvento" aria-labelledby="h-avv">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="h-avv">Il calendario dell’Avvento</h2>
+        <p>Ventiquattro porte di lana. Si aprono fino a oggi, le altre aspettano.</p>
+      </div>
+      <div class="doors" id="doors"></div>
+    </div>
+  </section>
+
   <section class="block registro" id="registro" aria-labelledby="h-reg">
     <div class="wrap">
       <div class="head">
         <h2 id="h-reg">Il registro</h2>
-        <p>Penna rossa e zero pietà. Premi + quando ne arriva un altro, la matita per correggere.</p>
+        <p>Penna rossa, zero pietà. Premi + quando ne arriva un altro.</p>
       </div>
-
       <div class="marks">
         <article class="mark" data-key="due">
           <div class="what">2 dati</div>
-          <button type="button" class="icon-btn edit" aria-label="Modifica il numero di 2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
-          <div class="val"><span data-num>0</span><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M70 8 C25 2 4 30 10 58 C16 88 70 98 100 76 C122 58 112 16 72 10 C60 8 48 12 40 16"/></svg></div>
+          <button type="button" class="round edit" aria-label="Modifica il numero di 2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
+          <div class="val" data-num>0</div>
           <div class="ctrl">
-            <button type="button" class="icon-btn plus" data-step="1" aria-label="Aggiungi un 2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-            <button type="button" class="icon-btn" data-step="-1" aria-label="Togli un 2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="round red" data-step="1" aria-label="Aggiungi un 2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" class="round" data-step="-1" aria-label="Togli un 2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
           </div>
         </article>
-
         <article class="mark" data-key="uno">
           <div class="what">1 dati</div>
-          <button type="button" class="icon-btn edit" aria-label="Modifica il numero di 1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
-          <div class="val"><span data-num>0</span><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M70 8 C25 2 4 30 10 58 C16 88 70 98 100 76 C122 58 112 16 72 10 C60 8 48 12 40 16"/></svg></div>
+          <button type="button" class="round edit" aria-label="Modifica il numero di 1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
+          <div class="val" data-num>0</div>
           <div class="ctrl">
-            <button type="button" class="icon-btn plus" data-step="1" aria-label="Aggiungi un 1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-            <button type="button" class="icon-btn" data-step="-1" aria-label="Togli un 1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="round red" data-step="1" aria-label="Aggiungi un 1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" class="round" data-step="-1" aria-label="Togli un 1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
           </div>
         </article>
-
         <article class="mark" data-key="media">
           <div class="what">2 e 1 all’ora, in media</div>
-          <button type="button" class="icon-btn edit" aria-label="Modifica la media"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
-          <div class="val"><span data-num>20</span><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M70 8 C25 2 4 30 10 58 C16 88 70 98 100 76 C122 58 112 16 72 10 C60 8 48 12 40 16"/></svg></div>
+          <button type="button" class="round edit" aria-label="Modifica la media"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
+          <div class="val" data-num>20</div>
           <p class="note">Venti. All’ora.</p>
         </article>
-
         <article class="mark" data-key="record">
           <div class="what">Record in un’ora</div>
-          <button type="button" class="icon-btn edit" aria-label="Modifica il record"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
-          <div class="val"><span data-num>?</span><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M70 8 C25 2 4 30 10 58 C16 88 70 98 100 76 C122 58 112 16 72 10 C60 8 48 12 40 16"/></svg></div>
-          <p class="note">Segnatelo con la matita.</p>
+          <button type="button" class="round edit" aria-label="Modifica il record"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
+          <div class="val" data-num>?</div>
+          <p class="note">Segnalo con la matita.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ====== MAGLIONOMETRO ====== -->
-  <section class="block maglioni" id="maglioni" aria-labelledby="h-mag">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="h-mag">Il maglionometro</h2>
-        <p>Quelli avvistati finora. Ogni volta che ne rimette uno, segna l’avvistamento.</p>
-      </div>
-      <div class="rack" id="rack">
-        <article class="sw" data-id="navy">
-          <div class="knitbox" data-knit="navy" role="img" aria-label="Maglia blu con renne rosse e fiocchi bianchi"></div>
-          <h3>Blu con le renne</h3>
-          <p>Fiocchi, renne rosse, zip al collo.</p>
-          <div class="seen"><span>Visto <b data-seen>1</b> volte</span><button type="button" class="icon-btn plus" aria-label="Segna un avvistamento del maglione blu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-        </article>
-        <article class="sw" data-id="red">
-          <div class="knitbox" data-knit="red" role="img" aria-label="Maglia rossa con alberi di Natale"></div>
-          <h3>Rosso Babbo Natale</h3>
-          <p>Babbo, albero e marsupio d’ordinanza.</p>
-          <div class="seen"><span>Visto <b data-seen>1</b> volte</span><button type="button" class="icon-btn plus" aria-label="Segna un avvistamento del maglione rosso"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-        </article>
-        <article class="sw" data-id="green">
-          <div class="knitbox" data-knit="green" role="img" aria-label="Maglia verde con fiocchi di neve"></div>
-          <h3>Verde fiocco di neve</h3>
-          <p>Maniche fantasia, occhi sul telefono.</p>
-          <div class="seen"><span>Visto <b data-seen>1</b> volte</span><button type="button" class="icon-btn plus" aria-label="Segna un avvistamento del maglione verde"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-        </article>
-        <article class="sw" data-id="black">
-          <div class="knitbox" data-knit="black" role="img" aria-label="Maglia nera con fiori rossi"></div>
-          <h3>Nero e rosso a fiori</h3>
-          <p>Edizione baita di montagna.</p>
-          <div class="seen"><span>Visto <b data-seen>1</b> volte</span><button type="button" class="icon-btn plus" aria-label="Segna un avvistamento del maglione nero"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====== FRASI ====== -->
   <section class="block frasi" id="frasi" aria-labelledby="h-frasi">
     <div class="wrap">
       <div class="head">
@@ -442,16 +396,16 @@ footer .sig{font-family:var(--f-hand); font-size:22px; color:var(--c-chalk)}
         </label>
         <div class="row">
           <button class="btn" type="submit" id="submitBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Aggiungi frase</button>
-          <button class="btn chalky" type="button" id="clearPhoto" hidden>Togli la foto</button>
-          <p class="hint">Frasi e foto restano su questo dispositivo. Per passarle agli altri usa il backup qui sotto.</p>
+          <button class="btn ghost" type="button" id="clearPhoto" hidden>Togli la foto</button>
+          <p class="hint">Le frasi nuove restano su questo dispositivo. Per passarle agli altri usa il backup.</p>
         </div>
       </form>
 
-      <div class="wall" id="wall" aria-live="polite"></div>
+      <div class="list" id="list" aria-live="polite"></div>
 
       <div class="backup">
-        <button type="button" class="btn chalky" id="exportBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Scarica il backup</button>
-        <label class="btn chalky"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Carica un backup<input type="file" id="importInput" accept="application/json,.json" aria-label="Carica un file di backup"></label>
+        <button type="button" class="btn ghost" id="exportBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Scarica il backup</button>
+        <label class="btn ghost"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Carica un backup<input type="file" id="importInput" accept="application/json,.json" aria-label="Carica un file di backup"></label>
       </div>
     </div>
   </section>
@@ -459,10 +413,17 @@ footer .sig{font-family:var(--f-hand); font-size:22px; color:var(--c-chalk)}
 
 <footer>
   <div class="wrap">
-    <span class="sig">Fatto in classe, con affetto.</span>
+    <b>Fatto in classe, con affetto.</b>
     <span>Nessun prof è stato maltrattato. I maglioni forse sì.</span>
   </div>
 </footer>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetDay">
+    <button type="button" class="round x" id="sheetClose" aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -474,251 +435,311 @@ footer .sig{font-family:var(--f-hand); font-size:22px; color:var(--c-chalk)}
     get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
     set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
   };
-  const toast = (msg) => {
-    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-    clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1900);
+  const toastEl = $('#toast');
+  const toast = (msg, action) => {
+    toastEl.textContent = msg;
+    if (action) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn ink'; b.textContent = action.label;
+      b.onclick = () => { action.run(); toastEl.classList.remove('show'); };
+      toastEl.appendChild(b);
+    }
+    toastEl.classList.add('show');
+    clearTimeout(toast.h); toast.h = setTimeout(() => { toastEl.classList.remove('show'); action?.expire?.(); }, action ? 5000 : 1900);
   };
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
-  /* ============ Knit renderer: pixel motifs drawn as V stitches ============ */
-  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  /* ================= Content ================= */
+  const PHOTOS = [
+    { src: 'foto/renne-lavagna.webp',    cap: 'Renne e sistemi lineari',      alt: 'Il prof col maglione blu con le renne alla cattedra, sistemi alla lavagna' },
+    { src: 'foto/maglione-rosso.webp',   cap: 'Babbo Natale col marsupio',    alt: 'Il prof in piedi col maglione rosso di Babbo Natale e il marsupio' },
+    { src: 'foto/maglione-verde.webp',   cap: 'Verde, telefono in mano',      alt: 'Il prof col maglione verde guarda il telefono, uno studente alla lavagna' },
+    { src: 'foto/renne-correzione.webp', cap: 'La penna rossa in azione',     alt: 'Il prof chino sulla cattedra a correggere con la penna rossa' },
+    { src: 'foto/renne-aula.webp',       cap: 'Vista dal banco',              alt: 'L’aula vista dal banco, il prof chino sulla cattedra' },
+    { src: 'foto/maglione-nero.webp',    cap: 'Nero e rosso, edizione baita', alt: 'Il prof seduto alla cattedra col maglione nero e rosso' },
+  ];
+  const P = (i) => ({ type: 'photo', ...PHOTOS[i] });
+  const Q = (text, note) => ({ type: 'quote', text, note });
+  const F = (text, note) => ({ type: 'fact', text, note });
+  const DOORS = [
+    P(0), Q('Non la sento', 'La frase che ha detto più di tutte.'), F('20', '2 e 1 all’ora, in media.'), P(1),
+    F('3x − y + 7 = 0', 'Il sistema più famoso della lavagna.'), P(2), Q('Non la sento', 'Sì, di nuovo.'), F('4', 'I maglioni avvistati finora.'),
+    P(3), F('A(2;7) B(5;3)', 'Trova la retta. Hai due minuti.'), P(4), F('Il marsupio', 'Non lo toglie mai.'),
+    P(5), Q('Non la sento', 'Più forte, per favore.'), P(0), F('x + y + 8 = 0', 'Risolvi per x. E per Natale.'),
+    P(1), F('2', 'Il voto più amato del registro.'), P(2), F('Penna rossa', 'Sempre carica.'),
+    P(3), Q('Non la sento', 'Anche alla vigilia.'), P(4), F('Buon Natale', 'Anche al prof. Soprattutto al prof.'),
+  ];
+
+  /* ================= Knit renderer: pixel motifs drawn as V stitches ================= */
   const MOTIF = {
-    flake: [
-      "....1....",
-      ".1..1..1.",
-      "..1.1.1..",
-      "...111...",
-      "111121111",
-      "...111...",
-      "..1.1.1..",
-      ".1..1..1.",
-      "....1....",
-    ],
-    deer: [
-      "1.1........",
-      ".1.........",
-      ".11........",
-      "111........",
-      ".111111111.",
-      "..11111111.",
-      "..1.1...1.1",
-      "..1.1...1.1",
-      "...........",
-    ],
-    tree: [
-      "....2....",
-      "....1....",
-      "...111...",
-      "..11111..",
-      "...111...",
-      "..11121..",
-      ".1111111.",
-      "....3....",
-      "....3....",
-    ],
-    flower: [
-      "...1.1...",
-      "..11111..",
-      ".1112111.",
-      "..11111..",
-      "...1.1...",
-      "....3....",
-      "...333...",
-      "....3....",
-      ".........",
-    ],
+    flake: ["....1....", ".1..1..1.", "..1.1.1..", "...111...", "111121111", "...111...", "..1.1.1..", ".1..1..1.", "....1...."],
+    deer:  ["1.1........", ".1.........", ".11........", "111........", ".111111111.", "..11111111.", "..1.1...1.1", "..1.1...1.1", "..........."],
+    tree:  ["....2....", "....1....", "...111...", "..11111..", "...111...", "..11121..", ".1111111.", "....3....", "....3...."],
+    flower:["...1.1...", "..11111..", ".1112111.", "..11111..", "...1.1...", "....3....", "...333...", "....3....", "........."],
   };
-  const W = 8, H = 9; // stitch size
+  const W = 8, H = 9;
   function knitTile(rows, pal) {
-    const w = rows[0].length, h = rows.length;
-    const paths = {};
+    const w = rows[0].length, h = rows.length, paths = {};
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const c = rows[y][x] === '.' ? '0' : rows[y][x];
-      const px = x * W, py = y * H;
+      const c = rows[y][x] === '.' ? '0' : rows[y][x], px = x * W, py = y * H;
       (paths[c] ||= []).push(`M${px + 1.4} ${py + 1.2}L${px + 4} ${py + 7.6}M${px + 6.6} ${py + 1.2}L${px + 4} ${py + 7.6}`);
     }
-    let svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w * W}' height='${h * H}' viewBox='0 0 ${w * W} ${h * H}'><rect width='100%' height='100%' fill='${pal.shade}'/>`;
-    for (const [c, d] of Object.entries(paths)) {
-      svg += `<path d='${d.join('')}' stroke='${pal[c]}' stroke-width='2.9' stroke-linecap='round' fill='none'/>`;
-    }
-    svg += `</svg>`;
-    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    let svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w * W}' height='${h * H}'><rect width='100%' height='100%' fill='${pal.shade}'/>`;
+    for (const [c, d] of Object.entries(paths)) svg += `<path d='${d.join('')}' stroke='${pal[c]}' stroke-width='2.9' stroke-linecap='round' fill='none'/>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg + '</svg>')}")`;
   }
-  // Compose a motif into a full repeat with borders, like a fair-isle row
-  function compose(motif, { pad = 2 } = {}) {
-    const m = MOTIF[motif], mw = m[0].length, w = mw + pad * 2;
-    const blank = '.'.repeat(w);
-    const check = Array.from({ length: w }, (_, i) => (i % 2 ? 'b' : '.')).join('');
-    const check2 = Array.from({ length: w }, (_, i) => (i % 2 ? '.' : 'b')).join('');
-    const solid = 'b'.repeat(w);
-    const body = m.map(r => '.'.repeat(pad) + r + '.'.repeat(pad));
-    return [solid, check, check2, blank, ...body, blank, check, check2, solid];
+  function compose(motif, pad = 2) {
+    const m = MOTIF[motif], w = m[0].length + pad * 2;
+    const ch = (o) => Array.from({ length: w }, (_, i) => ((i + o) % 2 ? 'b' : '.')).join('');
+    return ['b'.repeat(w), ch(0), ch(1), '.'.repeat(w), ...m.map(r => '.'.repeat(pad) + r + '.'.repeat(pad)), '.'.repeat(w), ch(0), ch(1), 'b'.repeat(w)];
   }
-  const SWEATERS = {
-    navy:  { motif: 'deer',   name: 'Blu con le renne',     pal: () => ({ 0: css('--c-navy'),  1: css('--c-red'),   2: css('--c-chalk'), 3: css('--c-chalk'), b: css('--c-chalk'), shade: css('--c-navy') }) },
-    red:   { motif: 'tree',   name: 'Rosso Babbo Natale',   pal: () => ({ 0: css('--c-red'),   1: css('--c-green'), 2: css('--c-focus'), 3: css('--c-wood-dk'), b: css('--c-chalk'), shade: css('--c-red-dk') }) },
-    green: { motif: 'flake',  name: 'Verde fiocco di neve', pal: () => ({ 0: css('--c-green'), 1: css('--c-chalk'), 2: css('--c-green-dk'), 3: css('--c-chalk'), b: css('--c-black'), shade: css('--c-green-dk') }) },
-    black: { motif: 'flower', name: 'Nero e rosso a fiori', pal: () => ({ 0: css('--c-black'), 1: css('--c-red'),   2: css('--c-cream'), 3: css('--c-green'), b: css('--c-red'), shade: css('--c-black') }) },
+  const PAL = {
+    navy:  () => ({ 0: css('--c-night'), 1: css('--c-red'), 2: css('--c-wool'), 3: css('--c-wool'), b: css('--c-wool'), shade: css('--c-night-lo') }),
+    red:   () => ({ 0: css('--c-red'), 1: css('--c-green'), 2: css('--c-gold'), 3: css('--c-red-deep'), b: css('--c-wool'), shade: css('--c-red-dk') }),
+    green: () => ({ 0: css('--c-green'), 1: css('--c-wool'), 2: css('--c-green-dk'), 3: css('--c-wool'), b: css('--c-black'), shade: css('--c-green-dk') }),
+    black: () => ({ 0: css('--c-black'), 1: css('--c-red'), 2: css('--c-cream'), 3: css('--c-green'), b: css('--c-red'), shade: css('--c-black') }),
   };
-  const tiles = {};
-  for (const [id, s] of Object.entries(SWEATERS)) tiles[id] = knitTile(compose(s.motif), s.pal());
-  tiles.band = knitTile(compose('flake', { pad: 1 }), SWEATERS.navy.pal());
-  $$('[data-knit]').forEach(el => { el.style.backgroundImage = tiles[el.dataset.knit]; });
+  const KNITS = [knitTile(compose('deer'), PAL.navy()), knitTile(compose('tree'), PAL.red()), knitTile(compose('flake'), PAL.green()), knitTile(compose('flower'), PAL.black())];
+  const band = knitTile(compose('flake', 1), PAL.navy());
+  $$('[data-knit=band]').forEach(el => el.style.backgroundImage = band);
 
-  /* Sweater of the day: rotate through the four */
-  const frame = $('#sotdFrame'), cap = $('#sotdCap');
-  const first = frame.firstElementChild; first.classList.remove('nojs'); first.classList.add('on');
-  const ids = Object.keys(SWEATERS);
-  ids.slice(1).forEach(id => {
-    const d = document.createElement('div');
-    d.className = 'shape'; d.setAttribute('aria-hidden', 'true'); d.style.backgroundImage = tiles[id]; d.dataset.id = id;
-    frame.appendChild(d);
+  /* ================= Spring: damping ratio + response, as Apple describes it ================= */
+  class Spring {
+    constructor(v = 0) { this.x = v; this.v = 0; this.t = v; this.set(1, .4); }
+    set(damping, response) { const w = 2 * Math.PI / response; this.k = w * w; this.c = 2 * damping * w; return this; }
+    step(dt) { const a = -this.k * (this.x - this.t) - this.c * this.v; this.v += a * dt; this.x += this.v * dt; }
+    get done() { return Math.abs(this.x - this.t) < .05 && Math.abs(this.v) < .05; }
+  }
+  const project = (v, d = .998) => (v / 1000) * d / (1 - d);
+
+  /* ================= Flick stack ================= */
+  const stackEl = $('#stack'), posEl = $('#stackPos');
+  $('#stackTot').textContent = PHOTOS.length;
+  let order = PHOTOS.map((_, i) => i);
+  const cards = PHOTOS.map((p, i) => {
+    const el = document.createElement('figure');
+    el.className = 'card';
+    el.innerHTML = `<img src="${p.src}" alt="${esc(p.alt)}" draggable="false"${i > 1 ? ' loading="lazy"' : ''}><figcaption class="cap">${esc(p.cap)}</figcaption>`;
+    stackEl.appendChild(el);
+    return { el, x: new Spring(), y: new Spring(), r: new Spring(), s: new Spring(1), held: false };
   });
-  first.dataset.id = 'navy';
-  let si = 0;
-  if (!reduced) setInterval(() => {
-    if (document.hidden) return;
-    const shapes = $$('.shape', frame);
-    shapes[si].classList.remove('on');
-    si = (si + 1) % shapes.length;
-    shapes[si].classList.add('on');
-    cap.textContent = SWEATERS[shapes[si].dataset.id].name;
-  }, 3200);
+  const restTilt = [-2.5, 3, -1.5, 2.2, -3, 1.2];
+  function layout(immediate) {
+    order.forEach((ci, depth) => {
+      const c = cards[ci];
+      c.el.style.zIndex = String(100 - depth);
+      c.el.setAttribute('aria-hidden', depth === 0 ? 'false' : 'true');
+      if (c.held) return;
+      c.x.t = 0; c.y.t = Math.min(depth, 3) * 10; c.r.t = depth === 0 ? 0 : restTilt[ci]; c.s.t = 1 - Math.min(depth, 3) * .04;
+      if (immediate) for (const s of [c.x, c.y, c.r, c.s]) { s.x = s.t; s.v = 0; }
+    });
+    posEl.textContent = order[0] + 1;
+    kick();
+  }
+  let raf = 0, last = 0;
+  const paint = (c) => { c.el.style.transform = `translate3d(${c.x.x.toFixed(2)}px, ${c.y.x.toFixed(2)}px, 0) rotate(${c.r.x.toFixed(2)}deg) scale(${c.s.x.toFixed(4)})`; };
+  function tick(now) {
+    const dt = Math.min(.032, (now - last) / 1000 || .016); last = now;
+    let busy = false;
+    for (const c of cards) {
+      if (!c.held) for (const s of [c.x, c.y, c.r, c.s]) { s.step(dt); if (!s.done) busy = true; }
+      paint(c);
+    }
+    raf = busy ? requestAnimationFrame(tick) : 0;
+  }
+  function kick() {
+    if (reduced) { cards.forEach(c => { if (!c.held) for (const s of [c.x, c.y, c.r, c.s]) { s.x = s.t; s.v = 0; } paint(c); }); return; }
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  }
+  let sending = 0;
+  function throwTop(dir, vx = 0, vy = 0) {
+    const ci = order[0], c = cards[ci], w = stackEl.offsetWidth;
+    order = [...order.slice(1), ci];          // next card is on top right away: input never waits
+    c.el.style.zIndex = '200';                // the thrown card flies above everything
+    c.x.set(.8, .35); c.y.set(.8, .35); c.r.set(.8, .4);
+    c.x.t = dir * w * 1.5; c.y.t = c.y.x + project(vy) * .25; c.r.t = dir * 22;
+    c.x.v = vx || dir * 1800; c.y.v = vy;
+    order.slice(0, -1).forEach((ci2, depth) => { const o = cards[ci2]; o.el.style.zIndex = String(100 - depth); });
+    posEl.textContent = order[0] + 1;
+    kick();
+    const token = ++sending;
+    setTimeout(() => { // once off-screen, tuck it back under the stack with a calm spring
+      if (c.held) return;
+      c.x.set(1, .5); c.y.set(1, .5); c.r.set(1, .5);
+      layout();
+    }, reduced ? 0 : 240);
+    return token;
+  }
 
-  /* ============ Nome del prof ============ */
-  const who = $('#profName');
-  const savedName = store.get('prof.name', null);
-  if (savedName) who.textContent = savedName;
-  who.onclick = () => {
-    const v = prompt('Come lo chiamate in classe?', who.textContent);
-    if (v && v.trim()) { who.textContent = v.trim().slice(0, 40); store.set('prof.name', who.textContent); }
+  let drag = null;
+  stackEl.addEventListener('pointerdown', (e) => {
+    const c = cards[order[0]];
+    if (!c.el.contains(e.target) || e.button > 0) return;
+    c.el.setPointerCapture(e.pointerId);
+    c.held = true; // interrupt: grab from the live on-screen value
+    for (const s of [c.x, c.y, c.r]) s.v = 0;
+    c.s.x = 1.03; paint(c);
+    drag = { c, id: e.pointerId, ox: e.clientX - c.x.x, oy: e.clientY - c.y.x, hist: [{ x: e.clientX, y: e.clientY, t: e.timeStamp }] };
+  });
+  stackEl.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const c = drag.c;
+    c.x.x = e.clientX - drag.ox; c.y.x = e.clientY - drag.oy; c.r.x = c.x.x / 14;
+    drag.hist.push({ x: e.clientX, y: e.clientY, t: e.timeStamp }); if (drag.hist.length > 5) drag.hist.shift();
+    paint(c);
+  });
+  const release = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { c, hist } = drag, a = hist[0], b = hist[hist.length - 1], dt = Math.max(8, b.t - a.t) / 1000;
+    const vx = (b.x - a.x) / dt, vy = (b.y - a.y) / dt;
+    drag = null; c.held = false; c.s.t = 1;
+    const landing = c.x.x + project(vx), w = stackEl.offsetWidth;
+    if (Math.abs(landing) > w * .5) throwTop(Math.sign(landing), vx, vy);
+    else { c.x.set(.8, .35); c.y.set(.8, .35); c.r.set(.8, .4); c.x.v = vx; c.y.v = vy; layout(); }
   };
+  stackEl.addEventListener('pointerup', release);
+  stackEl.addEventListener('pointercancel', release);
+  $('#stackNext').onclick = () => throwTop(1);
+  stackEl.tabIndex = 0;
+  stackEl.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); throwTop(e.key === 'ArrowRight' ? 1 : -1); }
+  });
+  layout(true); cards.forEach(paint);
 
-  /* ============ Registro ============ */
+  /* ================= Advent calendar ================= */
+  const now = new Date(), m = now.getMonth();
+  const today = m === 11 ? Math.min(24, now.getDate()) : (m >= 6 ? 0 : 24); // before December: closed; after Christmas: all open
+  const opened = new Set(store.get('prof.doors', []));
+  const doorsEl = $('#doors');
+  DOORS.forEach((d, i) => {
+    const n = i + 1, locked = n > today;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'door' + (n === today ? ' today' : '') + (locked ? ' locked' : '') + (opened.has(n) && !locked ? ' open' : '');
+    b.dataset.n = n;
+    b.setAttribute('aria-label', locked ? `Porta ${n}, si apre il ${n} dicembre` : `Porta ${n}${n === today ? ', oggi' : ''}`);
+    const inside = d.type === 'photo' ? `<img src="${d.src}" alt="" loading="lazy">` : `<span>${esc(d.text)}</span>`;
+    b.innerHTML = `<span class="inside${d.type === 'quote' ? ' quote' : ''}" aria-hidden="true">${inside}</span><span class="leaf" aria-hidden="true"><span class="num">${n}</span></span>`;
+    b.querySelector('.leaf').style.backgroundImage = KNITS[i % 4];
+    doorsEl.appendChild(b);
+  });
+  doorsEl.addEventListener('click', (e) => {
+    const b = e.target.closest('.door'); if (!b) return;
+    const n = Number(b.dataset.n);
+    if (b.classList.contains('locked')) {
+      b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle');
+      toast(`Si apre il ${n} dicembre`); return;
+    }
+    if (!b.classList.contains('open')) {
+      b.classList.add('open'); opened.add(n); store.set('prof.doors', [...opened]);
+      setTimeout(() => openSheet(n, b), reduced ? 0 : 420);
+    } else openSheet(n, b);
+  });
+
+  const sheet = $('#sheet'), panel = $('.panel', sheet), sheetBody = $('#sheetBody');
+  let lastFocus = null;
+  function openSheet(n, from) {
+    const d = DOORS[n - 1];
+    lastFocus = from;
+    sheetBody.innerHTML = `<p class="day" id="sheetDay">${n} dicembre</p>` + (d.type === 'photo'
+      ? `<img src="${d.src}" alt="${esc(d.alt)}"><p class="txt">${esc(d.cap)}</p>`
+      : `<p class="big">${d.type === 'quote' ? '“' + esc(d.text) + '”' : esc(d.text)}</p><p class="txt">${esc(d.note)}</p>`);
+    // grow out of the door that was opened
+    const r = from.getBoundingClientRect(), pw = Math.min(innerWidth - 40, 420);
+    panel.style.transformOrigin = `${r.left + r.width / 2 - (innerWidth - pw) / 2}px ${r.top + r.height / 2 - innerHeight / 2 + 240}px`;
+    sheet.classList.add('show'); sheet.setAttribute('aria-hidden', 'false');
+    $('#sheetClose').focus();
+  }
+  function closeSheet() { sheet.classList.remove('show'); sheet.setAttribute('aria-hidden', 'true'); lastFocus?.focus(); }
+  $('#sheetClose').onclick = closeSheet;
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) closeSheet(); });
+  addEventListener('keydown', (e) => {
+    if (!sheet.classList.contains('show')) return;
+    if (e.key === 'Escape') closeSheet();
+    if (e.key === 'Tab') { e.preventDefault(); $('#sheetClose').focus(); }
+  });
+
+  /* ================= Nome ================= */
+  const who = $('#profName');
+  const nm = store.get('prof.name', null); if (nm) who.textContent = nm;
+  who.onclick = () => { const v = prompt('Come lo chiamate in classe?', who.textContent); if (v && v.trim()) { who.textContent = v.trim().slice(0, 40); store.set('prof.name', who.textContent); } };
+
+  /* ================= Registro ================= */
   const DEF = { due: 0, uno: 0, media: 20, record: null };
   const stats = Object.assign({}, DEF, store.get('prof.stats', {}));
-  const show = (v) => (v === null || v === undefined ? '?' : v);
   $$('.mark').forEach(card => {
     const key = card.dataset.key, num = $('[data-num]', card);
-    const paint = () => { num.textContent = show(stats[key]); };
-    const ring = () => { card.classList.remove('draw'); void card.offsetWidth; card.classList.add('draw'); };
-    paint();
-    $$('[data-step]', card).forEach(b => b.onclick = () => {
-      stats[key] = Math.max(0, (stats[key] || 0) + Number(b.dataset.step));
-      store.set('prof.stats', stats); paint(); if (Number(b.dataset.step) > 0) ring();
-    });
+    const paintN = (bump) => { num.textContent = stats[key] ?? '?'; if (bump && !reduced) { num.classList.remove('bump'); void num.offsetWidth; num.classList.add('bump'); } };
+    paintN();
+    $$('[data-step]', card).forEach(b => b.onclick = () => { stats[key] = Math.max(0, (stats[key] || 0) + Number(b.dataset.step)); store.set('prof.stats', stats); paintN(true); });
     $('.edit', card).onclick = () => {
-      const v = prompt('Nuovo valore:', stats[key] ?? '');
-      if (v === null) return;
+      const v = prompt('Nuovo valore:', stats[key] ?? ''); if (v === null) return;
       const n = Number(String(v).replace(',', '.'));
       if (v.trim() === '' || Number.isNaN(n) || n < 0) { toast('Serve un numero'); return; }
-      stats[key] = Math.round(n * 10) / 10; store.set('prof.stats', stats); paint(); ring();
+      stats[key] = Math.round(n * 10) / 10; store.set('prof.stats', stats); paintN(true);
     };
   });
-  // Count-up once when the register scrolls into view
-  if (!reduced && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => entries.forEach(e => {
-      if (!e.isIntersecting) return; io.unobserve(e.target);
-      const card = e.target, key = card.dataset.key, num = $('[data-num]', card), target = stats[key];
-      card.classList.add('draw');
-      if (typeof target !== 'number' || target === 0) return;
-      const t0 = performance.now(), dur = 700;
-      const step = (t) => {
-        const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
-        num.textContent = Number.isInteger(target) ? Math.round(target * ease) : (target * ease).toFixed(1);
-        if (k < 1) requestAnimationFrame(step); else num.textContent = target;
-      };
-      requestAnimationFrame(step);
-    }), { threshold: .4 });
-    $$('.mark').forEach(c => io.observe(c));
-  }
 
-  /* ============ Maglionometro ============ */
-  const seen = Object.assign({ navy: 1, red: 1, green: 1, black: 1 }, store.get('prof.seen', {}));
-  $$('#rack .sw').forEach(sw => {
-    const id = sw.dataset.id, b = $('[data-seen]', sw);
-    const paint = () => { b.textContent = seen[id]; b.parentElement.lastChild.textContent = seen[id] === 1 ? ' volta' : ' volte'; };
-    paint();
-    $('button', sw).onclick = () => { seen[id]++; store.set('prof.seen', seen); paint(); toast(`${SWEATERS[id].name}: avvistato di nuovo`); };
-  });
-
-  /* ============ Frasi (IndexedDB per le foto) ============ */
-  const SEED = [{ text: 'Non la sento', count: 99 }];
+  /* ================= Frasi (IndexedDB, so photos fit) ================= */
+  const SEED = [{ text: 'Non la sento', count: 99, photo: 'foto/maglione-rosso.webp' }];
   let db;
-  const openDB = () => new Promise((res, rej) => {
-    const r = indexedDB.open('prof-meme', 1);
-    r.onupgradeneeded = () => r.result.createObjectStore('phrases', { keyPath: 'id' });
-    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
-  });
+  const openDB = () => new Promise((res, rej) => { const r = indexedDB.open('prof-meme', 1); r.onupgradeneeded = () => r.result.createObjectStore('phrases', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   const os = (mode) => db.transaction('phrases', mode).objectStore('phrases');
   const all = () => new Promise((res, rej) => { const r = os('readonly').getAll(); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   const put = (p) => new Promise((res, rej) => { const r = os('readwrite').put(p); r.onsuccess = res; r.onerror = () => rej(r.error); });
   const del = (id) => new Promise((res, rej) => { const r = os('readwrite').delete(id); r.onsuccess = res; r.onerror = () => rej(r.error); });
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const safeImg = (s) => (typeof s === 'string' && /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s) ? s : null);
-
+  const safeImg = (s) => (typeof s === 'string' && (/^foto\/[a-z-]+\.webp$/.test(s) || /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s)) ? s : null);
   const shrink = (file) => new Promise((res, rej) => {
     const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
-      const max = 1000, k = Math.min(1, max / Math.max(img.width, img.height));
-      const c = document.createElement('canvas');
+      const k = Math.min(1, 1000 / Math.max(img.width, img.height)), c = document.createElement('canvas');
       c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.82));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .82));
     };
     img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('bad image')); };
     img.src = url;
   });
 
-  const wall = $('#wall'), top = $('#topPhrase');
-  const tilts = [-1.6, 1.2, -0.6, 1.8, -1.1, 0.7];
+  const list = $('#list'), top = $('#topPhrase');
   async function render() {
     const items = (await all()).sort((a, b) => b.count - a.count || b.created - a.created);
-    if (items[0]) {
-      top.innerHTML = `<q>${esc(items[0].text)}</q><small>al primo posto, detta <b>${items[0].count}</b> ${items[0].count === 1 ? 'volta' : 'volte'}</small>`;
-    }
-    wall.innerHTML = items.map((p, i) => {
+    if (items[0]) top.innerHTML = `<q>${esc(items[0].text)}</q><small>al primo posto, detta <b>${items[0].count}</b> ${items[0].count === 1 ? 'volta' : 'volte'}</small>`;
+    list.innerHTML = items.map((p, i) => {
       const img = safeImg(p.photo);
-      return `
-      <article class="pol" data-id="${esc(p.id)}" style="--tilt:${tilts[i % tilts.length]}deg">
-        <div class="ph">${img ? `<img src="${img}" alt="Foto di riferimento per la frase ${esc(p.text)}" loading="lazy">` : `<span class="empty" aria-hidden="true">“”</span>`}</div>
-        <span class="rank">#${i + 1}</span>
-        <blockquote>${esc(p.text)}</blockquote>
-        <div class="foot">
-          <span class="count">detta <b>${p.count}</b> ${p.count === 1 ? 'volta' : 'volte'}</span>
-          <button type="button" class="icon-btn plus" data-act="inc" aria-label="L'ha detta di nuovo: ${esc(p.text)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-          <button type="button" class="icon-btn del" data-act="del" aria-label="Elimina la frase ${esc(p.text)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
-        </div>
+      return `<article class="row-phrase" data-id="${esc(p.id)}">
+        <span class="rk">${i + 1}</span>
+        <span class="th">${img ? `<img src="${img}" alt="Foto di riferimento" loading="lazy">` : `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 3-2 5-4 6M15 7h4v4c0 3-2 5-4 6"/></svg>`}</span>
+        <span class="q">${esc(p.text)}</span>
+        <span class="ct">detta <b>${p.count}</b> ${p.count === 1 ? 'volta' : 'volte'}</span>
+        <span class="btns">
+          <button type="button" class="round red" data-act="inc" aria-label="L’ha detta di nuovo: ${esc(p.text)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" class="round" data-act="del" aria-label="Elimina la frase ${esc(p.text)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+        </span>
       </article>`;
-    }).join('') || '<p class="empty-wall">Ancora nessuna frase. Scrivi la prima qui sopra.</p>';
+    }).join('') || '<p class="empty">Ancora nessuna frase. Scrivi la prima qui sopra.</p>';
   }
-
-  wall.addEventListener('click', async (e) => {
+  list.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-act]'); if (!btn) return;
-    const id = btn.closest('.pol').dataset.id;
-    const p = (await all()).find(x => x.id === id); if (!p) return;
-    if (btn.dataset.act === 'inc') { p.count++; await put(p); await render(); toast("L'ha detta di nuovo"); }
-    if (btn.dataset.act === 'del' && confirm(`Eliminare "${p.text}"?`)) { await del(id); await render(); toast('Frase eliminata'); }
+    const id = btn.closest('.row-phrase').dataset.id, p = (await all()).find(x => x.id === id); if (!p) return;
+    if (btn.dataset.act === 'inc') { p.count++; await put(p); await render(); toast('L’ha detta di nuovo'); }
+    if (btn.dataset.act === 'del') { // undo instead of a confirm dialog
+      await del(id); await render();
+      toast('Frase eliminata', { label: 'Annulla', run: async () => { await put(p); await render(); } });
+    }
   });
 
   let pending = null;
   const photoInput = $('#photoInput'), box = $('#uploadBox'), boxText = $('#uploadText'), clearBtn = $('#clearPhoto'), submit = $('#submitBtn');
-  const resetPhoto = () => {
-    pending = null; photoInput.value = ''; clearBtn.hidden = true;
-    box.querySelector('img')?.remove(); boxText.innerHTML = 'Foto di riferimento<br>facoltativa';
-  };
+  const resetPhoto = () => { pending = null; photoInput.value = ''; clearBtn.hidden = true; box.querySelector('img')?.remove(); boxText.innerHTML = 'Foto di riferimento<br>facoltativa'; };
   photoInput.onchange = async () => {
     const f = photoInput.files[0]; if (!f) return;
     boxText.textContent = 'Carico…';
-    try {
-      pending = await shrink(f);
-      box.querySelector('img')?.remove();
-      const img = new Image(); img.src = pending; img.alt = 'Anteprima della foto scelta'; box.appendChild(img);
-      clearBtn.hidden = false;
-    } catch { toast('Non riesco a leggere questa immagine'); resetPhoto(); }
+    try { pending = await shrink(f); box.querySelector('img')?.remove(); const img = new Image(); img.src = pending; img.alt = 'Anteprima della foto scelta'; box.appendChild(img); clearBtn.hidden = false; }
+    catch { toast('Non riesco a leggere questa immagine'); resetPhoto(); }
   };
   clearBtn.onclick = resetPhoto;
-
   $('#addForm').onsubmit = async (e) => {
     e.preventDefault();
     const input = $('#phraseInput'), text = input.value.trim();
@@ -726,49 +747,44 @@ footer .sig{font-family:var(--f-hand); font-size:22px; color:var(--c-chalk)}
     if (!db) { toast('Il browser non permette di salvare'); return; }
     submit.disabled = true;
     try {
-      const existing = (await all()).find(p => p.text.toLowerCase() === text.toLowerCase());
-      if (existing) { existing.count++; if (pending) existing.photo = pending; await put(existing); toast('Già c\'era: +1'); }
+      const ex = (await all()).find(p => p.text.toLowerCase() === text.toLowerCase());
+      if (ex) { ex.count++; if (pending) ex.photo = pending; await put(ex); toast('Già c’era: +1'); }
       else { await put({ id: uid(), text, count: 1, photo: pending, created: Date.now() }); toast('Frase aggiunta'); }
       input.value = ''; resetPhoto(); await render();
     } catch { toast('Spazio pieno: prova una foto più piccola'); }
     finally { submit.disabled = false; }
   };
 
-  /* ============ Backup ============ */
   $('#exportBtn').onclick = async () => {
-    const data = { v: 2, name: who.textContent, stats, seen, phrases: db ? await all() : [] };
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
-    a.download = 'prof-dei-maglioni-backup.json'; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    const data = { v: 3, name: who.textContent, stats, doors: [...opened], phrases: db ? await all() : [] };
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+    a.download = 'prof-dei-maglioni-backup.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
   $('#importInput').onchange = async (e) => {
     const f = e.target.files[0]; if (!f) return;
     try {
       const data = JSON.parse(await f.text());
-      if (Array.isArray(data.phrases)) for (const p of data.phrases) {
-        if (p && typeof p.id === 'string' && typeof p.text === 'string') {
-          await put({ id: p.id.slice(0, 40), text: p.text.slice(0, 140), count: Math.max(1, Number(p.count) || 1), photo: safeImg(p.photo), created: Number(p.created) || Date.now() });
-        }
-      }
+      if (Array.isArray(data.phrases)) for (const p of data.phrases) if (p && typeof p.id === 'string' && typeof p.text === 'string')
+        await put({ id: p.id.slice(0, 40), text: p.text.slice(0, 140), count: Math.max(1, Number(p.count) || 1), photo: safeImg(p.photo), created: Number(p.created) || Date.now() });
       if (data.stats && typeof data.stats === 'object') for (const k of Object.keys(DEF)) if (typeof data.stats[k] === 'number') stats[k] = data.stats[k];
-      if (data.seen && typeof data.seen === 'object') for (const k of Object.keys(seen)) if (typeof data.seen[k] === 'number') seen[k] = data.seen[k];
-      store.set('prof.stats', stats); store.set('prof.seen', seen);
-      toast('Backup caricato'); setTimeout(() => location.reload(), 700);
+      store.set('prof.stats', stats); toast('Backup caricato'); setTimeout(() => location.reload(), 700);
     } catch { toast('File di backup non valido'); }
     e.target.value = '';
   };
 
-  /* ============ Avvio ============ */
   openDB().then(async (d) => {
     db = d;
-    if (!store.get('prof.seeded2', false)) {
+    if (!store.get('prof.seeded3', false)) {
       const have = await all();
-      for (const s of SEED) if (!have.some(h => h.text === s.text)) await put({ id: uid(), text: s.text, count: s.count, photo: null, created: Date.now() });
-      store.set('prof.seeded2', true);
+      for (const s of SEED) {
+        const ex = have.find(h => h.text === s.text);
+        if (ex) { if (!ex.photo) { ex.photo = s.photo; await put(ex); } }
+        else await put({ id: uid(), text: s.text, count: s.count, photo: s.photo, created: Date.now() });
+      }
+      store.set('prof.seeded3', true);
     }
     render();
-  }).catch(() => { wall.innerHTML = '<p class="empty-wall">Questo browser non permette di salvare le frasi (forse sei in navigazione privata).</p>'; });
+  }).catch(() => { list.innerHTML = '<p class="empty">Questo browser non permette di salvare le frasi (forse sei in navigazione privata).</p>'; });
 })();
 </script>
 </body>
