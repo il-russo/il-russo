@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Il Prof dei Maglioni</title>
-<meta name="description" content="Il calendario dell’Avvento del prof di matematica: un maglione, una foto e una frase al giorno.">
+<title>Il Prof Enrico e i suoi maglioni</title>
+<meta name="description" content="Il calendario dell’Avvento del prof Enrico: un maglione, una foto e una frase al giorno.">
 <meta name="theme-color" content="#1d2147">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2147'/%3E%3Ctext x='16' y='23' font-size='19' font-weight='800' text-anchor='middle' fill='%23f25a5f' font-family='sans-serif'%3E2%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -304,8 +304,8 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
 <header class="hero">
   <div class="wrap">
     <div>
-      <h1>Il Prof dei Maglioni</h1>
-      <p class="lede">Il prof <button type="button" class="who" id="profName" aria-label="Cambia il nome del prof">di matematica</button>: un maglione al giorno, tanti 2.</p>
+      <h1>Il Prof Enrico</h1>
+      <p class="lede">Il prof <button type="button" class="who" id="profName" aria-label="Cambia come chiamate il prof">di matematica</button> dei maglioni: uno al giorno, e tanti 2.</p>
       <div class="actions">
         <a class="btn" href="#avvento"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/></svg>Apri la porta di oggi</a>
         <a class="btn ghost" href="#frasi">Le sue frasi</a>
@@ -313,7 +313,7 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
     </div>
 
     <div class="stack-zone">
-      <div class="stack" id="stack" role="group" aria-roledescription="pila di foto" aria-label="Foto del prof. Trascina o usa le frecce per sfogliare"></div>
+      <div class="stack" id="stack" role="group" aria-roledescription="pila di foto" aria-label="Foto del prof Enrico. Trascina o usa le frecce per sfogliare"></div>
       <div class="stack-ctrl">
         <span>Trascina e lancia: <b id="stackPos">1</b> di <b id="stackTot">6</b></span>
         <button type="button" class="round" id="stackNext" aria-label="Foto successiva"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -328,7 +328,7 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
   <section class="block avvento" id="avvento" aria-labelledby="h-avv">
     <div class="wrap">
       <div class="head">
-        <h2 id="h-avv">Il calendario dell’Avvento</h2>
+        <h2 id="h-avv">L’Avvento di Enrico</h2>
         <p>Ventiquattro porte di lana. Si aprono fino a oggi, le altre aspettano.</p>
       </div>
       <div class="doors" id="doors"></div>
@@ -338,7 +338,7 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
   <section class="block registro" id="registro" aria-labelledby="h-reg">
     <div class="wrap">
       <div class="head">
-        <h2 id="h-reg">Il registro</h2>
+        <h2 id="h-reg">Il registro di Enrico</h2>
         <p>Penna rossa, zero pietà. Premi + quando ne arriva un altro.</p>
       </div>
       <div class="marks">
@@ -379,7 +379,7 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
   <section class="block frasi" id="frasi" aria-labelledby="h-frasi">
     <div class="wrap">
       <div class="head">
-        <h2 id="h-frasi">Le sue frasi</h2>
+        <h2 id="h-frasi">Le frasi di Enrico</h2>
         <p>In classifica per quante volte l’ha detta. Aggiungi la tua, con una foto se ce l’hai.</p>
       </div>
 
@@ -413,7 +413,7 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
 
 <footer>
   <div class="wrap">
-    <b>Fatto in classe, con affetto.</b>
+    <b>Fatto in classe per il prof Enrico, con affetto.</b>
     <span>Nessun prof è stato maltrattato. I maglioni forse sì.</span>
   </div>
 </footer>
@@ -452,12 +452,12 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
 
   /* ================= Content ================= */
   const PHOTOS = [
-    { src: 'foto/renne-lavagna.webp',    cap: 'Renne e sistemi lineari',      alt: 'Il prof col maglione blu con le renne alla cattedra, sistemi alla lavagna' },
-    { src: 'foto/maglione-rosso.webp',   cap: 'Babbo Natale col marsupio',    alt: 'Il prof in piedi col maglione rosso di Babbo Natale e il marsupio' },
-    { src: 'foto/maglione-verde.webp',   cap: 'Verde, telefono in mano',      alt: 'Il prof col maglione verde guarda il telefono, uno studente alla lavagna' },
-    { src: 'foto/renne-correzione.webp', cap: 'La penna rossa in azione',     alt: 'Il prof chino sulla cattedra a correggere con la penna rossa' },
-    { src: 'foto/renne-aula.webp',       cap: 'Vista dal banco',              alt: 'L’aula vista dal banco, il prof chino sulla cattedra' },
-    { src: 'foto/maglione-nero.webp',    cap: 'Nero e rosso, edizione baita', alt: 'Il prof seduto alla cattedra col maglione nero e rosso' },
+    { src: 'foto/renne-lavagna.webp',    cap: 'Renne e sistemi lineari',      alt: 'Enrico col maglione blu con le renne alla cattedra, sistemi alla lavagna' },
+    { src: 'foto/maglione-rosso.webp',   cap: 'Babbo Natale col marsupio',    alt: 'Enrico in piedi col maglione rosso di Babbo Natale e il marsupio' },
+    { src: 'foto/maglione-verde.webp',   cap: 'Verde, telefono in mano',      alt: 'Enrico col maglione verde guarda il telefono, uno studente alla lavagna' },
+    { src: 'foto/renne-correzione.webp', cap: 'La penna rossa in azione',     alt: 'Enrico chino sulla cattedra a correggere con la penna rossa' },
+    { src: 'foto/renne-aula.webp',       cap: 'Vista dal banco',              alt: 'L’aula vista dal banco, Enrico chino sulla cattedra' },
+    { src: 'foto/maglione-nero.webp',    cap: 'Nero e rosso, edizione baita', alt: 'Enrico seduto alla cattedra col maglione nero e rosso' },
   ];
   const P = (i) => ({ type: 'photo', ...PHOTOS[i] });
   const Q = (text, note) => ({ type: 'quote', text, note });
@@ -468,7 +468,7 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
     P(3), F('A(2;7) B(5;3)', 'Trova la retta. Hai due minuti.'), P(4), F('Il marsupio', 'Non lo toglie mai.'),
     P(5), Q('Non la sento', 'Più forte, per favore.'), P(0), F('x + y + 8 = 0', 'Risolvi per x. E per Natale.'),
     P(1), F('2', 'Il voto più amato del registro.'), P(2), F('Penna rossa', 'Sempre carica.'),
-    P(3), Q('Non la sento', 'Anche alla vigilia.'), P(4), F('Buon Natale', 'Anche al prof. Soprattutto al prof.'),
+    P(3), Q('Non la sento', 'Anche alla vigilia.'), P(4), F('Buon Natale', 'Anche a Enrico. Soprattutto a Enrico.'),
   ];
 
   /* ================= Knit renderer: pixel motifs drawn as V stitches ================= */
@@ -758,7 +758,7 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
   $('#exportBtn').onclick = async () => {
     const data = { v: 3, name: who.textContent, stats, doors: [...opened], phrases: db ? await all() : [] };
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
-    a.download = 'prof-dei-maglioni-backup.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    a.download = 'prof-enrico-backup.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
   $('#importInput').onchange = async (e) => {
     const f = e.target.files[0]; if (!f) return;
