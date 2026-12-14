@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il Prof dei Maglioni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --board:#2b3230; --board-2:#353d3a; --chalk:#f3f1e7; --chalk-dim:#c9c7bb;
+    --wood:#d9a55a; --red:#c8202f; --red-dk:#8e1420; --green:#1f6b3a; --navy:#1b1f45;
+    --paper:#fbf8f1; --ink:#1c1c1c;
+    --chalk-font:"Caveat", "Comic Sans MS", cursive;
+    --ui-font:"Rubik", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:var(--ui-font); background:var(--paper); color:var(--ink); line-height:1.45}
+  button,input,textarea{font:inherit}
+  img{max-width:100%; display:block}
+
+  /* Fair-isle sweater band, built from inline SVG */
+  .sweater{
+    height:56px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' fill='%231b1f45'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M28 8v40M8 28h40M14 14l28 28M42 14L14 42' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/g%3E%3Cg fill='%23c8202f'%3E%3Crect x='0' y='0' width='6' height='6'/%3E%3Crect x='50' y='50' width='6' height='6'/%3E%3Crect x='50' y='0' width='6' height='6'/%3E%3Crect x='0' y='50' width='6' height='6'/%3E%3C/g%3E%3C/svg%3E") repeat-x;
+    background-size:56px 56px;
+    border-top:6px solid var(--red); border-bottom:6px solid var(--red);
+  }
+
+  /* Hero chalkboard */
+  header.board{
+    position:relative; overflow:hidden;
+    background:radial-gradient(ellipse at 30% 20%, var(--board-2), var(--board) 70%);
+    color:var(--chalk); border:14px solid var(--wood);
+    margin:24px auto 0; max-width:1100px; border-radius:6px;
+    padding:48px 28px 56px; box-shadow:0 18px 40px -20px #0007;
+  }
+  .eq{position:absolute; font-family:var(--chalk-font); color:#ffffff22; font-size:28px; white-space:nowrap; pointer-events:none; user-select:none}
+  header h1{font-family:var(--chalk-font); font-weight:700; font-size:clamp(48px,9vw,104px); line-height:.95; margin:0; text-shadow:0 0 1px #fff8, 2px 2px 0 #0003}
+  header h1 span{color:#ffb3b9}
+  header p.sub{font-size:clamp(18px,2.4vw,24px); color:var(--chalk-dim); max-width:640px; margin:18px 0 0}
+  .name-edit{background:none; border:0; border-bottom:2px dashed #fff5; color:var(--chalk); font-family:var(--chalk-font); font-size:inherit; cursor:pointer; padding:0 4px}
+  .stamp{
+    position:absolute; right:28px; bottom:22px; transform:rotate(-8deg);
+    border:4px solid #ff6b78; color:#ff6b78; font-weight:800; letter-spacing:.06em;
+    padding:6px 14px; border-radius:6px; font-size:15px; text-transform:uppercase; background:#0002
+  }
+
+  main{max-width:1100px; margin:0 auto; padding:0 20px 80px}
+  section{margin-top:64px}
+  h2{font-size:clamp(28px,4vw,40px); margin:0 0 6px; font-weight:800; letter-spacing:-.01em}
+  .lead{color:#555; margin:0 0 24px}
+
+  /* Grade stats */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px}
+  .tile{
+    background:var(--board); color:var(--chalk); border-radius:14px; padding:20px 20px 16px;
+    border:6px solid var(--wood); position:relative; min-height:190px; display:flex; flex-direction:column
+  }
+  .tile .label{font-size:14px; color:var(--chalk-dim); text-transform:uppercase; letter-spacing:.08em; font-weight:600}
+  .tile .num{font-family:var(--chalk-font); font-size:84px; line-height:1; margin:8px 0 4px; font-variant-numeric:tabular-nums}
+  .tile .num.red{color:#ff8a94}
+  .tile .note{font-size:14px; color:var(--chalk-dim); margin-top:auto}
+  .tile .actions{display:flex; gap:8px; margin-top:10px}
+  .chip{
+    border:2px solid #fff4; background:#ffffff10; color:var(--chalk); border-radius:999px;
+    padding:6px 14px; cursor:pointer; font-weight:600; transition:transform .12s ease, background .15s ease
+  }
+  .chip:hover{background:#ffffff22}
+  .chip:active{transform:scale(.96)}
+  .edit{position:absolute; top:12px; right:12px; background:none; border:0; color:var(--chalk-dim); cursor:pointer; font-size:18px; padding:4px}
+  .edit:hover{color:var(--chalk)}
+  .bump{animation:bump .35s ease}
+  @keyframes bump{40%{transform:scale(1.18) rotate(-3deg)}}
+
+  /* Sweater-o-meter */
+  .sweaters{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px}
+  .sw{border-radius:14px; overflow:hidden; background:#fff; box-shadow:0 1px 0 #0001, 0 10px 24px -16px #0005}
+  .sw .swatch{height:110px}
+  .sw .body{padding:14px 16px}
+  .sw b{display:block; font-size:17px}
+  .sw small{color:#666}
+  .sw .rate{margin-top:8px; font-size:20px; letter-spacing:2px}
+
+  /* Phrases */
+  .add{
+    background:#fff; border-radius:16px; padding:20px; margin-bottom:24px;
+    box-shadow:0 1px 0 #0001, 0 14px 30px -20px #0006; border:2px dashed #d6d0c0
+  }
+  .add .row{display:flex; gap:12px; flex-wrap:wrap; align-items:flex-start}
+  .add textarea{
+    flex:1 1 320px; min-height:64px; resize:vertical; border:2px solid #ddd6c6; border-radius:10px; padding:12px;
+    font-family:var(--chalk-font); font-size:26px; background:var(--paper)
+  }
+  .add textarea:focus{outline:none; border-color:var(--red)}
+  .upload{
+    flex:0 0 150px; height:110px; border:2px dashed #c9c1ad; border-radius:10px; display:grid; place-items:center;
+    text-align:center; color:#776f5d; cursor:pointer; font-size:14px; overflow:hidden; position:relative; background:var(--paper)
+  }
+  .upload img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .upload input{display:none}
+  .btn{
+    background:var(--red); color:#fff; border:0; border-radius:10px; padding:12px 20px; font-weight:800; cursor:pointer;
+    box-shadow:0 4px 0 var(--red-dk); transition:transform .1s ease, box-shadow .1s ease
+  }
+  .btn:active{transform:translateY(3px); box-shadow:0 1px 0 var(--red-dk)}
+  .btn.ghost{background:#fff; color:var(--ink); box-shadow:0 4px 0 #cfc8b6; border:2px solid #cfc8b6}
+  .hint{font-size:13px; color:#888; margin-top:8px}
+
+  .phrases{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px}
+  .card{
+    background:var(--board); color:var(--chalk); border-radius:14px; overflow:hidden; border:6px solid var(--wood);
+    display:flex; flex-direction:column; position:relative
+  }
+  .card .photo{aspect-ratio:4/3; background:#1f2523; position:relative}
+  .card .photo img{width:100%; height:100%; object-fit:cover; filter:saturate(.9)}
+  .card .photo .rank{
+    position:absolute; top:10px; left:10px; background:var(--red); color:#fff; font-weight:800;
+    border-radius:999px; padding:4px 12px; font-size:14px
+  }
+  .card .quote{font-family:var(--chalk-font); font-size:34px; line-height:1.05; padding:16px 16px 6px}
+  .card .quote::before{content:"“"} .card .quote::after{content:"”"}
+  .card .foot{display:flex; align-items:center; gap:10px; padding:10px 16px 16px; margin-top:auto}
+  .card .count{font-variant-numeric:tabular-nums; color:var(--chalk-dim); font-size:14px; flex:1}
+  .card .count b{color:var(--chalk); font-size:20px}
+  .card .del{background:none; border:0; color:#fff6; cursor:pointer; font-size:16px}
+  .card .del:hover{color:#ff8a94}
+  .noimg{display:grid; place-items:center; height:100%; font-family:var(--chalk-font); font-size:72px; color:#ffffff30}
+
+  .tools{display:flex; gap:10px; flex-wrap:wrap; margin-top:28px}
+  footer{text-align:center; color:#888; font-size:13px; padding:30px 20px 50px}
+
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translate(-50%,120%); background:var(--ink); color:#fff;
+    padding:12px 18px; border-radius:10px; font-weight:600; transition:transform .25s ease; z-index:10
+  }
+  .toast.show{transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="sweater" aria-hidden="true"></div>
+
+<header class="board">
+  <div class="eq" style="top:14px;left:30px">{ 3x − y + 7 = 0</div>
+  <div class="eq" style="top:52px;left:44px">{ 2x + 2y − 6 = 0</div>
+  <div class="eq" style="top:24px;right:40px">A(2;7) B(5;3)</div>
+  <div class="eq" style="bottom:70px;right:200px">−x − 2y + 11 = 0</div>
+  <div class="eq" style="bottom:18px;left:40px">x + y + 8 = 0</div>
+
+  <h1>Il Prof<br>dei <span>Maglioni</span></h1>
+  <p class="sub">
+    Fan page non ufficiale del prof
+    <button class="name-edit" id="profName" title="Clicca per cambiare il nome">di Matematica</button>.
+    Sistemi lineari, rette nel piano e un maglione di Natale diverso ogni giorno.
+  </p>
+  <div class="stamp">Non la sento</div>
+</header>
+
+<div class="sweater" aria-hidden="true" style="max-width:1100px;margin:0 auto"></div>
+
+<main>
+
+  <!-- ====== STATISTICHE VOTI ====== -->
+  <section>
+    <h2>📉 Statistiche ufficiali (più o meno)</h2>
+    <p class="lead">Il registro non mente. Tocca ✎ per correggere i numeri, o i bottoni quando ne arriva un altro.</p>
+
+    <div class="stats">
+      <div class="tile" data-key="due">
+        <button class="edit" title="Modifica">✎</button>
+        <div class="label">2 assegnati</div>
+        <div class="num red" data-num>0</div>
+        <div class="actions"><button class="chip" data-step="1">+1</button><button class="chip" data-step="-1">−1</button></div>
+        <div class="note">"Molti" è un eufemismo.</div>
+      </div>
+      <div class="tile" data-key="uno">
+        <button class="edit" title="Modifica">✎</button>
+        <div class="label">1 assegnati</div>
+        <div class="num red" data-num>0</div>
+        <div class="actions"><button class="chip" data-step="1">+1</button><button class="chip" data-step="-1">−1</button></div>
+        <div class="note">Sì, esiste anche l'1.</div>
+      </div>
+      <div class="tile" data-key="media">
+        <button class="edit" title="Modifica">✎</button>
+        <div class="label">Media 2 e 1 all'ora</div>
+        <div class="num" data-num>20</div>
+        <div class="note">Venti. All'ora. In media.</div>
+      </div>
+      <div class="tile" data-key="record">
+        <button class="edit" title="Modifica">✎</button>
+        <div class="label">Record in un'ora</div>
+        <div class="num" data-num>20</div>
+        <div class="note">Record da battere (speriamo di no).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== MAGLIONOMETRO ====== -->
+  <section>
+    <h2>🎄 Il Maglionometro</h2>
+    <p class="lead">La collezione avvistata finora. Il vero motivo per venire a lezione a dicembre.</p>
+    <div class="sweaters">
+      <div class="sw">
+        <div class="swatch" style="background:repeating-linear-gradient(90deg,#1b1f45 0 22px,#fff 22px 26px,#1b1f45 26px 48px,#c8202f 48px 54px)"></div>
+        <div class="body"><b>Blu con le renne</b><small>Fiocchi di neve, renne rosse, zip</small><div class="rate">🦌🦌🦌🦌🦌</div></div>
+      </div>
+      <div class="sw">
+        <div class="swatch" style="background:radial-gradient(circle at 30% 40%,#fff 0 8px,transparent 9px),radial-gradient(circle at 70% 60%,#2e8b4f 0 14px,transparent 15px),#c8202f"></div>
+        <div class="body"><b>Rosso Babbo Natale</b><small>Babbo + albero, con marsupio d'ordinanza</small><div class="rate">🎅🎅🎅🎅</div></div>
+      </div>
+      <div class="sw">
+        <div class="swatch" style="background:repeating-linear-gradient(45deg,#1f6b3a 0 14px,#123f22 14px 28px)"></div>
+        <div class="body"><b>Verde fiocco di neve</b><small>Maniche fantasia, sguardo sul telefono</small><div class="rate">❄️❄️❄️❄️</div></div>
+      </div>
+      <div class="sw">
+        <div class="swatch" style="background:repeating-linear-gradient(0deg,#111 0 16px,#c8202f 16px 34px,#111 34px 40px,#e9e2d0 40px 44px)"></div>
+        <div class="body"><b>Nero e rosso floreale</b><small>Edizione speciale "stile baita"</small><div class="rate">🌺🌺🌺</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FRASI ====== -->
+  <section>
+    <h2>🗣️ Le frasi più usate</h2>
+    <p class="lead">Classifica ordinata per quante volte l'ha detta. Premi <b>+1</b> ogni volta che la ripete.</p>
+
+    <form class="add" id="addForm" autocomplete="off">
+      <div class="row">
+        <textarea id="phraseInput" placeholder="Scrivi la frase… es. Non la sento" maxlength="140" required></textarea>
+        <label class="upload" id="uploadBox">
+          <span id="uploadText">📷<br>Foto di riferimento<br><small>(facoltativa)</small></span>
+          <input type="file" id="photoInput" accept="image/*">
+        </label>
+      </div>
+      <div class="row" style="margin-top:12px; align-items:center">
+        <button class="btn" type="submit">Aggiungi frase</button>
+        <button class="btn ghost" type="button" id="clearPhoto" hidden>Togli foto</button>
+      </div>
+      <div class="hint">Le frasi e le foto restano salvate solo su questo dispositivo (nel browser). Per condividerle usa "Esporta".</div>
+    </form>
+
+    <div class="phrases" id="phraseList"></div>
+
+    <div class="tools">
+      <button class="btn ghost" id="exportBtn">⬇ Esporta backup</button>
+      <label class="btn ghost" style="display:inline-block">⬆ Importa backup<input type="file" id="importInput" accept="application/json" hidden></label>
+    </div>
+  </section>
+
+</main>
+
+<footer>Pagina fatta per ridere, con affetto. Nessun prof è stato maltrattato (i maglioni forse sì).</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const toast = (msg) => {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1800);
+  };
+
+  /* ---------- Nome del prof ---------- */
+  const nameBtn = $('#profName');
+  nameBtn.textContent = localStorage.getItem('prof.name') || 'di Matematica';
+  nameBtn.onclick = () => {
+    const v = prompt('Come lo chiamate in classe?', nameBtn.textContent);
+    if (v && v.trim()) { nameBtn.textContent = v.trim(); localStorage.setItem('prof.name', v.trim()); }
+  };
+
+  /* ---------- Statistiche ---------- */
+  const DEFAULT_STATS = { due: 0, uno: 0, media: 20, record: 20 };
+  const stats = Object.assign({}, DEFAULT_STATS, JSON.parse(localStorage.getItem('prof.stats') || '{}'));
+  const saveStats = () => localStorage.setItem('prof.stats', JSON.stringify(stats));
+
+  document.querySelectorAll('.tile').forEach(tile => {
+    const key = tile.dataset.key, num = $('[data-num]', tile);
+    const render = (anim) => {
+      num.textContent = stats[key];
+      if (anim) { num.classList.remove('bump'); void num.offsetWidth; num.classList.add('bump'); }
+    };
+    render();
+    tile.querySelectorAll('[data-step]').forEach(b => b.onclick = () => {
+      stats[key] = Math.max(0, stats[key] + Number(b.dataset.step));
+      saveStats(); render(true);
+    });
+    $('.edit', tile).onclick = () => {
+      const v = prompt('Nuovo valore:', stats[key]);
+      if (v !== null && v.trim() !== '' && !isNaN(v)) { stats[key] = Math.max(0, Number(v)); saveStats(); render(true); }
+    };
+  });
+
+  /* ---------- Frasi (IndexedDB, così le foto non riempiono localStorage) ---------- */
+  const SEED = [
+    { text: 'Non la sento', count: 99 },
+    { text: 'Alla lavagna, prego', count: 12 },
+    { text: 'Questo è un sistema, non un\'opinione', count: 5 },
+  ];
+
+  let db;
+  const openDB = () => new Promise((res, rej) => {
+    const r = indexedDB.open('prof-meme', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('phrases', { keyPath: 'id' });
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  const tx = (mode) => db.transaction('phrases', mode).objectStore('phrases');
+  const all = () => new Promise(res => { const r = tx('readonly').getAll(); r.onsuccess = () => res(r.result); });
+  const put = (p) => new Promise(res => { const r = tx('readwrite').put(p); r.onsuccess = res; });
+  const del = (id) => new Promise(res => { const r = tx('readwrite').delete(id); r.onsuccess = res; });
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+  // Ridimensiona la foto a max 900px per non appesantire il browser
+  const shrink = (file) => new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 900, k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Immagine non valida')); };
+    img.src = url;
+  });
+
+  const list = $('#phraseList');
+  const esc = (s) => s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+  async function render() {
+    const items = (await all()).sort((a, b) => b.count - a.count || b.created - a.created);
+    list.innerHTML = items.map((p, i) => `
+      <article class="card" data-id="${p.id}">
+        <div class="photo">
+          ${p.photo ? `<img src="${p.photo}" alt="Foto di riferimento">` : `<div class="noimg">“ ”</div>`}
+          <span class="rank">#${i + 1}</span>
+        </div>
+        <div class="quote">${esc(p.text)}</div>
+        <div class="foot">
+          <div class="count">detta <b>${p.count}</b> ${p.count === 1 ? 'volta' : 'volte'}</div>
+          <button class="chip" data-act="inc" style="color:#fff">+1</button>
+          <button class="del" data-act="del" title="Elimina">🗑</button>
+        </div>
+      </article>`).join('') || '<p class="lead">Nessuna frase ancora. Aggiungi la prima!</p>';
+  }
+
+  list.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-act]'); if (!btn) return;
+    const id = btn.closest('.card').dataset.id;
+    const p = (await all()).find(x => x.id === id); if (!p) return;
+    if (btn.dataset.act === 'inc') { p.count++; await put(p); await render(); toast('L\'ha detto di nuovo! 🙄'); }
+    if (btn.dataset.act === 'del' && confirm(`Eliminare "${p.text}"?`)) { await del(id); await render(); }
+  });
+
+  /* ---------- Form ---------- */
+  let pendingPhoto = null;
+  const photoInput = $('#photoInput'), uploadBox = $('#uploadBox'), uploadText = $('#uploadText'), clearBtn = $('#clearPhoto');
+  const resetPhoto = () => {
+    pendingPhoto = null; photoInput.value = ''; clearBtn.hidden = true;
+    uploadBox.querySelector('img')?.remove(); uploadText.hidden = false;
+  };
+  photoInput.onchange = async () => {
+    const f = photoInput.files[0]; if (!f) return;
+    try {
+      pendingPhoto = await shrink(f);
+      uploadBox.querySelector('img')?.remove();
+      const img = new Image(); img.src = pendingPhoto; uploadBox.appendChild(img);
+      uploadText.hidden = true; clearBtn.hidden = false;
+    } catch { toast('Non riesco a leggere questa immagine'); resetPhoto(); }
+  };
+  clearBtn.onclick = resetPhoto;
+
+  $('#addForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const text = $('#phraseInput').value.trim(); if (!text) return;
+    await put({ id: uid(), text, count: 1, photo: pendingPhoto, created: Date.now() });
+    $('#phraseInput').value = ''; resetPhoto();
+    await render(); toast('Frase aggiunta ✅');
+  };
+
+  /* ---------- Backup ---------- */
+  $('#exportBtn').onclick = async () => {
+    const data = { name: nameBtn.textContent, stats, phrases: await all() };
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+    a.download = 'prof-dei-maglioni-backup.json'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  $('#importInput').onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      if (Array.isArray(data.phrases)) for (const p of data.phrases) if (p && p.id && typeof p.text === 'string') await put(p);
+      if (data.stats) { Object.assign(stats, data.stats); saveStats(); location.reload(); return; }
+      await render(); toast('Backup importato ✅');
+    } catch { toast('File di backup non valido'); }
+    e.target.value = '';
+  };
+
+  /* ---------- Avvio ---------- */
+  openDB().then(async (d) => {
+    db = d;
+    if (!localStorage.getItem('prof.seeded')) {
+      for (const s of SEED) await put({ id: uid(), text: s.text, count: s.count, photo: null, created: Date.now() });
+      localStorage.setItem('prof.seeded', '1');
+    }
+    render();
+  }).catch(() => { list.innerHTML = '<p class="lead">Il browser non permette di salvare le frasi (modalità privata?).</p>'; });
+})();
+</script>
+</body>
+</html>
