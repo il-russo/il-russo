@@ -252,10 +252,6 @@ section.block{padding-block:clamp(72px, 10vw, 128px)}
 .row-phrase .ct b{color:var(--c-wool); font-variant-numeric:tabular-nums}
 .row-phrase .btns{display:flex; gap:8px}
 .empty{color:var(--c-wool-dim)}
-.backup{display:flex; flex-wrap:wrap; gap:12px; margin-top:clamp(40px,5vw,56px)}
-.backup label{position:relative; overflow:hidden; cursor:pointer}
-.backup label input{position:absolute; inset:0; opacity:0; cursor:pointer}
-.backup label:focus-within{outline:3px solid var(--c-gold); outline-offset:3px}
 
 footer{background:var(--c-night-lo); color:var(--c-wool-dim); padding:28px 0 40px; font-size:15px}
 footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px}
@@ -397,16 +393,12 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
         <div class="row">
           <button class="btn" type="submit" id="submitBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Aggiungi frase</button>
           <button class="btn ghost" type="button" id="clearPhoto" hidden>Togli la foto</button>
-          <p class="hint">Le frasi nuove restano su questo dispositivo. Per passarle agli altri usa il backup.</p>
+          <p class="hint">Frase e foto si vedono subito per tutti, e la foto entra nella pila in alto.</p>
         </div>
       </form>
 
       <div class="list" id="list" aria-live="polite"></div>
 
-      <div class="backup">
-        <button type="button" class="btn ghost" id="exportBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Scarica il backup</button>
-        <label class="btn ghost"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Carica un backup<input type="file" id="importInput" accept="application/json,.json" aria-label="Carica un file di backup"></label>
-      </div>
     </div>
   </section>
 </main>
@@ -515,23 +507,37 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
 
   /* ================= Flick stack ================= */
   const stackEl = $('#stack'), posEl = $('#stackPos');
-  $('#stackTot').textContent = PHOTOS.length;
-  let order = PHOTOS.map((_, i) => i);
-  const cards = PHOTOS.map((p, i) => {
-    const el = document.createElement('figure');
+  let order = [];
+  const cards = [];
+  const totEl = $('#stackTot');
+  function addStackPhoto(p) {
+    if (cards.some(c => c.src === p.src)) return;
+    const i = cards.length, el = document.createElement('figure');
     el.className = 'card';
-    el.innerHTML = `<img src="${p.src}" alt="${esc(p.alt)}" draggable="false"${i > 1 ? ' loading="lazy"' : ''}><figcaption class="cap">${esc(p.cap)}</figcaption>`;
+    el.innerHTML = `<img src="${esc(p.src)}" alt="${esc(p.alt)}" draggable="false"${i > 1 ? ' loading="lazy"' : ''}><figcaption class="cap">${esc(p.cap)}</figcaption>`;
     stackEl.appendChild(el);
-    return { el, x: new Spring(), y: new Spring(), r: new Spring(), s: new Spring(1), held: false };
-  });
+    const c = { el, src: p.src, x: new Spring(), y: new Spring(), r: new Spring(), s: new Spring(1), held: false };
+    cards.push(c);
+    order.push(i);
+    if (cards.length > PHOTOS.length) { // new cards slide in from below the stack
+      c.y.x = 40; c.s.x = .9; paint(c); layout();
+    }
+    totEl.textContent = cards.length;
+  }
+  function bringToTop(src) {
+    const ci = cards.findIndex(c => c.src === src); if (ci < 0) return;
+    order = [ci, ...order.filter(x => x !== ci)];
+    layout();
+  }
   const restTilt = [-2.5, 3, -1.5, 2.2, -3, 1.2];
+  const tiltOf = (ci) => restTilt[ci % restTilt.length];
   function layout(immediate) {
     order.forEach((ci, depth) => {
       const c = cards[ci];
       c.el.style.zIndex = String(100 - depth);
       c.el.setAttribute('aria-hidden', depth === 0 ? 'false' : 'true');
       if (c.held) return;
-      c.x.t = 0; c.y.t = Math.min(depth, 3) * 10; c.r.t = depth === 0 ? 0 : restTilt[ci]; c.s.t = 1 - Math.min(depth, 3) * .04;
+      c.x.t = 0; c.y.t = Math.min(depth, 3) * 10; c.r.t = depth === 0 ? 0 : tiltOf(ci); c.s.t = 1 - Math.min(depth, 3) * .04;
       if (immediate) for (const s of [c.x, c.y, c.r, c.s]) { s.x = s.t; s.v = 0; }
     });
     posEl.textContent = order[0] + 1;
@@ -605,6 +611,7 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
   stackEl.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); throwTop(e.key === 'ArrowRight' ? 1 : -1); }
   });
+  PHOTOS.forEach(addStackPhoto);
   layout(true); cards.forEach(paint);
 
   /* ================= Advent calendar ================= */
@@ -681,20 +688,18 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
     };
   });
 
-  /* ================= Frasi (IndexedDB, so photos fit) ================= */
-  const SEED = [{ text: 'Non la sento', count: 99, photo: 'foto/maglione-rosso.webp' }];
-  let db;
-  const openDB = () => new Promise((res, rej) => { const r = indexedDB.open('prof-meme', 1); r.onupgradeneeded = () => r.result.createObjectStore('phrases', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
-  const os = (mode) => db.transaction('phrases', mode).objectStore('phrases');
-  const all = () => new Promise((res, rej) => { const r = os('readonly').getAll(); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
-  const put = (p) => new Promise((res, rej) => { const r = os('readwrite').put(p); r.onsuccess = res; r.onerror = () => rej(r.error); });
-  const del = (id) => new Promise((res, rej) => { const r = os('readwrite').delete(id); r.onsuccess = res; r.onerror = () => rej(r.error); });
-  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  const safeImg = (s) => (typeof s === 'string' && (/^foto\/[a-z-]+\.webp$/.test(s) || /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s)) ? s : null);
+  /* ================= Frasi condivise (server: /api/frasi) ================= */
+  const api = async (body) => {
+    const r = await fetch('/api/frasi', body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'Errore, riprova');
+    return d;
+  };
+  const safeImg = (s) => (typeof s === 'string' && (/^foto\/[a-z-]+\.webp$/.test(s) || /^https:\/\/[a-z0-9.-]+\.public\.blob\.vercel-storage\.com\/foto-classe\/[a-z0-9-]+\.(jpg|png|webp)$/.test(s) || /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s)) ? s : null);
   const shrink = (file) => new Promise((res, rej) => {
     const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
-      const k = Math.min(1, 1000 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      const k = Math.min(1, 1200 / Math.max(img.width, img.height)), c = document.createElement('canvas');
       c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .82));
     };
@@ -702,9 +707,16 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
     img.src = url;
   });
 
+  // Admin: open the site once with ?admin=KEY to unlock delete on this device
+  const qsKey = new URLSearchParams(location.search).get('admin');
+  if (qsKey) { store.set('prof.admin', qsKey); history.replaceState(null, '', location.pathname + location.hash); }
+  let adminKey = store.get('prof.admin', null), isAdmin = false;
+  if (adminKey) api({ action: 'check', key: adminKey }).then(() => { isAdmin = true; render(); toast('Modalità gestione attiva'); }).catch(() => { store.set('prof.admin', null); adminKey = null; });
+
+  let phrases = [];
   const list = $('#list'), top = $('#topPhrase');
-  async function render() {
-    const items = (await all()).sort((a, b) => b.count - a.count || b.created - a.created);
+  function render() {
+    const items = phrases;
     if (items[0]) top.innerHTML = `<q>${esc(items[0].text)}</q><small>al primo posto, detta <b>${items[0].count}</b> ${items[0].count === 1 ? 'volta' : 'volte'}</small>`;
     list.innerHTML = items.map((p, i) => {
       const img = safeImg(p.photo);
@@ -715,19 +727,31 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
         <span class="ct">detta <b>${p.count}</b> ${p.count === 1 ? 'volta' : 'volte'}</span>
         <span class="btns">
           <button type="button" class="round red" data-act="inc" aria-label="L’ha detta di nuovo: ${esc(p.text)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-          <button type="button" class="round" data-act="del" aria-label="Elimina la frase ${esc(p.text)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+          ${isAdmin ? `<button type="button" class="round" data-act="del" aria-label="Elimina la frase ${esc(p.text)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>` : ''}
         </span>
       </article>`;
     }).join('') || '<p class="empty">Ancora nessuna frase. Scrivi la prima qui sopra.</p>';
   }
+  const syncStack = () => {
+    for (const p of phrases) { const img = safeImg(p.photo); if (img && !img.startsWith('foto/')) addStackPhoto({ src: img, cap: p.text, alt: `Foto caricata dalla classe: ${p.text}` }); }
+  };
+  async function refresh() {
+    try { phrases = (await api()).phrases || []; render(); syncStack(); }
+    catch { list.innerHTML = '<p class="empty">Non riesco a caricare le frasi. Riprova tra poco.</p>'; }
+  }
   list.addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-act]'); if (!btn) return;
-    const id = btn.closest('.row-phrase').dataset.id, p = (await all()).find(x => x.id === id); if (!p) return;
-    if (btn.dataset.act === 'inc') { p.count++; await put(p); await render(); toast('L’ha detta di nuovo'); }
-    if (btn.dataset.act === 'del') { // undo instead of a confirm dialog
-      await del(id); await render();
-      toast('Frase eliminata', { label: 'Annulla', run: async () => { await put(p); await render(); } });
-    }
+    const id = btn.closest('.row-phrase').dataset.id, p = phrases.find(x => x.id === id); if (!p) return;
+    btn.disabled = true;
+    try {
+      if (btn.dataset.act === 'inc') { p.count++; render(); const d = await api({ action: 'inc', id }); Object.assign(p, d.phrase); toast('L’ha detta di nuovo'); }
+      if (btn.dataset.act === 'del') {
+        if (!confirm(`Eliminare per tutti "${p.text}"?`)) return;
+        await api({ action: 'del', id, key: adminKey }); toast('Frase eliminata per tutti');
+      }
+      await refresh();
+    } catch (err) { toast(err.message); await refresh(); }
+    finally { btn.disabled = false; }
   });
 
   let pending = null;
@@ -735,7 +759,7 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
   const resetPhoto = () => { pending = null; photoInput.value = ''; clearBtn.hidden = true; box.querySelector('img')?.remove(); boxText.innerHTML = 'Foto di riferimento<br>facoltativa'; };
   photoInput.onchange = async () => {
     const f = photoInput.files[0]; if (!f) return;
-    boxText.textContent = 'Carico…';
+    boxText.textContent = 'Preparo la foto…';
     try { pending = await shrink(f); box.querySelector('img')?.remove(); const img = new Image(); img.src = pending; img.alt = 'Anteprima della foto scelta'; box.appendChild(img); clearBtn.hidden = false; }
     catch { toast('Non riesco a leggere questa immagine'); resetPhoto(); }
   };
@@ -744,47 +768,18 @@ footer b{font-family:var(--f-display); color:var(--c-wool)}
     e.preventDefault();
     const input = $('#phraseInput'), text = input.value.trim();
     if (!text) { input.focus(); return; }
-    if (!db) { toast('Il browser non permette di salvare'); return; }
-    submit.disabled = true;
+    submit.disabled = true; const label = submit.lastChild.textContent; submit.lastChild.textContent = pending ? 'Carico la foto…' : 'Salvo…';
     try {
-      const ex = (await all()).find(p => p.text.toLowerCase() === text.toLowerCase());
-      if (ex) { ex.count++; if (pending) ex.photo = pending; await put(ex); toast('Già c’era: +1'); }
-      else { await put({ id: uid(), text, count: 1, photo: pending, created: Date.now() }); toast('Frase aggiunta'); }
-      input.value = ''; resetPhoto(); await render();
-    } catch { toast('Spazio pieno: prova una foto più piccola'); }
-    finally { submit.disabled = false; }
+      const d = await api({ action: 'add', text, photo: pending });
+      toast(d.merged ? 'Già c’era: +1' : 'Frase aggiunta per tutti');
+      const hadPhoto = !!pending;
+      input.value = ''; resetPhoto(); await refresh();
+      if (hadPhoto) { bringToTop(d.phrase.photo); document.getElementById('stack').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); }
+    } catch (err) { toast(err.message); }
+    finally { submit.disabled = false; submit.lastChild.textContent = label; }
   };
 
-  $('#exportBtn').onclick = async () => {
-    const data = { v: 3, name: who.textContent, stats, doors: [...opened], phrases: db ? await all() : [] };
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
-    a.download = 'prof-enrico-backup.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  };
-  $('#importInput').onchange = async (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    try {
-      const data = JSON.parse(await f.text());
-      if (Array.isArray(data.phrases)) for (const p of data.phrases) if (p && typeof p.id === 'string' && typeof p.text === 'string')
-        await put({ id: p.id.slice(0, 40), text: p.text.slice(0, 140), count: Math.max(1, Number(p.count) || 1), photo: safeImg(p.photo), created: Number(p.created) || Date.now() });
-      if (data.stats && typeof data.stats === 'object') for (const k of Object.keys(DEF)) if (typeof data.stats[k] === 'number') stats[k] = data.stats[k];
-      store.set('prof.stats', stats); toast('Backup caricato'); setTimeout(() => location.reload(), 700);
-    } catch { toast('File di backup non valido'); }
-    e.target.value = '';
-  };
-
-  openDB().then(async (d) => {
-    db = d;
-    if (!store.get('prof.seeded3', false)) {
-      const have = await all();
-      for (const s of SEED) {
-        const ex = have.find(h => h.text === s.text);
-        if (ex) { if (!ex.photo) { ex.photo = s.photo; await put(ex); } }
-        else await put({ id: uid(), text: s.text, count: s.count, photo: s.photo, created: Date.now() });
-      }
-      store.set('prof.seeded3', true);
-    }
-    render();
-  }).catch(() => { list.innerHTML = '<p class="empty">Questo browser non permette di salvare le frasi (forse sei in navigazione privata).</p>'; });
+  refresh();
 })();
 </script>
 </body>
